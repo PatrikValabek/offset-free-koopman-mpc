@@ -1,175 +1,163 @@
 \relax 
 \providecommand\hyper@newdestlabel[2]{}
-\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
-\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
-\global\let\oldnewlabel\newlabel
-\gdef\newlabel#1#2{\newlabelxx{#1}#2}
-\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
-\AtEndDocument{\ifx\hyper@anchor\@undefined
-\let\newlabel\oldnewlabel
-\fi}
-\fi}
-\global\let\hyper@last\relax 
-\gdef\HyperFirstAtBeginDocument#1{#1}
 \providecommand\HyField@AuxAddToFields[1]{}
 \providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{kaiser2021data}
+\citation{korda2018linear}
+\citation{chen2022offset}
+\citation{pan2024offset}
 \citation{pannocchia2003disturbance}
 \@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
 \newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {2}Preliminaries and notation}{1}{section.2}\protected@file@percent }
 \newlabel{sec:Preliminaries}{{2}{1}{Preliminaries and notation}{section.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Offset-free MPC}{1}{subsection.2.1}\protected@file@percent }
-\newlabel{eq:of:ss}{{1}{1}{Offset-free MPC}{equation.2.1}{}}
 \citation{koopman1931hamiltonian}
 \citation{mezic2005spectral}
-\citation{korda2018linear}
-\newlabel{eq:of:rank}{{2}{2}{Offset-free MPC}{equation.2.2}{}}
+\newlabel{eq:of:ss}{{1}{2}{Offset-free MPC}{equation.1}{}}
+\newlabel{eq:of:rank}{{2}{2}{Offset-free MPC}{equation.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Koopman operator}{2}{subsection.2.2}\protected@file@percent }
-\newlabel{eq:koopman:sys}{{3}{2}{Koopman operator}{equation.2.3}{}}
-\newlabel{eq:koopman:def}{{4}{2}{Koopman operator}{equation.2.4}{}}
+\citation{korda2018linear}
 \citation{rowley2009spectral}
 \citation{williams2015data}
-\citation{kaiser2021data}
-\citation{korda2018linear}
-\citation{chen2022offset}
-\citation{pan2024offset}
+\newlabel{eq:koopman:sys}{{3}{3}{Koopman operator}{equation.3}{}}
+\newlabel{eq:koopman:def}{{4}{3}{Koopman operator}{equation.4}{}}
+\newlabel{eq:koopman:lift}{{5}{3}{Koopman operator}{equation.5}{}}
 \citation{lusch2018deep}
-\newlabel{eq:koopman:lift}{{5}{3}{Koopman operator}{equation.2.5}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Architecture of the deep Koopman operator for nonautonomous systems.\relax }}{4}{figure.caption.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Architecture of the deep Koopman operator for nonautonomous systems.}}{4}{figure.caption.1}\protected@file@percent }
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{fig:DK-nonautonomous}{{1}{4}{Architecture of the deep Koopman operator for nonautonomous systems.\relax }{figure.caption.1}{}}
+\newlabel{fig:DK-nonautonomous}{{1}{4}{Architecture of the deep Koopman operator for nonautonomous systems}{figure.caption.1}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {3}Offset-free Koopman MPC}{4}{section.3}\protected@file@percent }
-\newlabel{sec:easy-mpc}{{3}{4}{Offset-free Koopman MPC}{section.3}{}}
-\newlabel{eq:target:opt}{{6}{4}{Offset-free Koopman MPC}{equation.3.6}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Architecture of the deep Koopman operator for a nonautonomous system with the linear approximation of the output map. This approximation is required for the MPC problem to remain a quadratic program.\relax }}{5}{figure.caption.2}\protected@file@percent }
-\newlabel{fig:DK-linear}{{2}{5}{Architecture of the deep Koopman operator for a nonautonomous system with the linear approximation of the output map. This approximation is required for the MPC problem to remain a quadratic program.\relax }{figure.caption.2}{}}
-\newlabel{eq:target:opt:obj}{{6a}{5}{Offset-free Koopman MPC}{equation.3.1}{}}
-\newlabel{eq:target:opt:z}{{6b}{5}{Offset-free Koopman MPC}{equation.3.2}{}}
-\newlabel{eq:target:opt:y}{{6c}{5}{Offset-free Koopman MPC}{equation.3.3}{}}
-\newlabel{eq:target:opt:u}{{6d}{5}{Offset-free Koopman MPC}{equation.3.4}{}}
-\newlabel{eq:target:opt:ycon}{{6e}{5}{Offset-free Koopman MPC}{equation.3.5}{}}
-\newlabel{eq:target:opt:params}{{6f}{5}{Offset-free Koopman MPC}{equation.3.6}{}}
-\newlabel{eq:of:mpc}{{7}{5}{Offset-free Koopman MPC}{equation.3.7}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces  Basic closed-loop control structure of the offset-free MPC. The observer receives the measured output $y$ and the applied input $u$ and delivers the lifted state estimate $\hat  {z}$ and the disturbance estimate $\hat  {d}$. The target optimization receives $\hat  {d}$ together with the setpoint $y_\text  {sp}$ and delivers the steady-state target $\bar  {y}$, and the MPC block receives $\bar  {y}$, $\hat  {z}$, and $\hat  {d}$ and delivers the input $u$ applied to the plant. \relax }}{6}{figure.caption.3}\protected@file@percent }
-\newlabel{fig:close_loop}{{3}{6}{Basic closed-loop control structure of the offset-free MPC. The observer receives the measured output $y$ and the applied input $u$ and delivers the lifted state estimate $\hat {z}$ and the disturbance estimate $\hat {d}$. The target optimization receives $\hat {d}$ together with the setpoint $y_\text {sp}$ and delivers the steady-state target $\bar {y}$, and the MPC block receives $\bar {y}$, $\hat {z}$, and $\hat {d}$ and delivers the input $u$ applied to the plant. \relax }{figure.caption.3}{}}
-\newlabel{eq:of:mpc:obj}{{7a}{7}{Offset-free Koopman MPC}{equation.3.1}{}}
-\newlabel{eq:of:mpc:z}{{7b}{7}{Offset-free Koopman MPC}{equation.3.2}{}}
-\newlabel{eq:of:mpc:y}{{7c}{7}{Offset-free Koopman MPC}{equation.3.3}{}}
-\newlabel{eq:of:mpc:du}{{7d}{7}{Offset-free Koopman MPC}{equation.3.4}{}}
-\newlabel{eq:of:mpc:u}{{7e}{7}{Offset-free Koopman MPC}{equation.3.5}{}}
-\newlabel{eq:of:mpc:ycon}{{7f}{7}{Offset-free Koopman MPC}{equation.3.6}{}}
-\newlabel{eq:of:mpc:init}{{7g}{7}{Offset-free Koopman MPC}{equation.3.7}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4}Methodology}{7}{section.4}\protected@file@percent }
-\newlabel{sec:method}{{4}{7}{Methodology}{section.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Linearization of the output mapping}{8}{subsection.4.1}\protected@file@percent }
-\newlabel{eq:linearization}{{8}{8}{Linearization of the output mapping}{equation.4.8}{}}
-\newlabel{eq:linearization:target}{{8a}{8}{Linearization of the output mapping}{equation.4.1}{}}
-\newlabel{eq:linearization:state}{{8b}{8}{Linearization of the output mapping}{equation.4.2}{}}
-\newlabel{eq:linearization:affine}{{9}{8}{Linearization of the output mapping}{equation.4.9}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Target optimization}{9}{subsection.4.2}\protected@file@percent }
-\newlabel{eq:cs:target}{{10}{9}{Target optimization}{equation.4.10}{}}
-\newlabel{eq:cs:target:obj}{{10a}{10}{Target optimization}{equation.4.1}{}}
-\newlabel{eq:cs:target:z}{{10b}{10}{Target optimization}{equation.4.2}{}}
-\newlabel{eq:cs:target:y}{{10c}{10}{Target optimization}{equation.4.3}{}}
-\newlabel{eq:cs:target:u}{{10d}{10}{Target optimization}{equation.4.4}{}}
-\newlabel{eq:cs:target:ycon}{{10e}{10}{Target optimization}{equation.4.5}{}}
-\newlabel{eq:cs:target:params}{{10f}{10}{Target optimization}{equation.4.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Dynamic optimization}{10}{subsection.4.3}\protected@file@percent }
-\newlabel{sec:method:mpc}{{4.3}{10}{Dynamic optimization}{subsection.4.3}{}}
-\newlabel{eq:cs:mpc}{{11}{11}{Dynamic optimization}{equation.4.11}{}}
-\newlabel{eq:cs:mpc:obj}{{11a}{11}{Dynamic optimization}{equation.4.1}{}}
-\newlabel{eq:cs:mpc:z}{{11b}{11}{Dynamic optimization}{equation.4.2}{}}
-\newlabel{eq:cs:mpc:y}{{11c}{11}{Dynamic optimization}{equation.4.3}{}}
-\newlabel{eq:cs:mpc:du}{{11d}{11}{Dynamic optimization}{equation.4.4}{}}
-\newlabel{eq:cs:mpc:u}{{11e}{11}{Dynamic optimization}{equation.4.5}{}}
-\newlabel{eq:cs:mpc:ycon}{{11f}{11}{Dynamic optimization}{equation.4.6}{}}
-\newlabel{eq:cs:mpc:init}{{11g}{11}{Dynamic optimization}{equation.4.7}{}}
-\newlabel{eq:cs:Qz}{{12}{11}{Dynamic optimization}{equation.4.12}{}}
-\newlabel{eq:cs:Qz:diff}{{12a}{11}{Dynamic optimization}{equation.4.1}{}}
-\newlabel{eq:cs:Qz:quad}{{12b}{11}{Dynamic optimization}{equation.4.2}{}}
-\newlabel{eq:cs:Qz:def}{{12c}{11}{Dynamic optimization}{equation.4.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Closed-loop control structure}{12}{subsection.4.4}\protected@file@percent }
-\newlabel{sec:method:cl}{{4.4}{12}{Closed-loop control structure}{subsection.4.4}{}}
-\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces Closed-loop control with nonlinear output mapping and linearization at the previous target\relax }}{12}{algorithm.1}\protected@file@percent }
-\newlabel{alg:closed-loop}{{1}{12}{Closed-loop control with nonlinear output mapping and linearization at the previous target\relax }{algorithm.1}{}}
-\@writefile{loa}{\contentsline {algorithm}{\numberline {2}{\ignorespaces Closed-loop control with nonlinear output mapping and linearization at the current state estimate\relax }}{13}{algorithm.2}\protected@file@percent }
-\newlabel{alg:closed-loop-state}{{2}{13}{Closed-loop control with nonlinear output mapping and linearization at the current state estimate\relax }{algorithm.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}State estimation with a time-varying Kalman filter}{13}{subsection.4.5}\protected@file@percent }
-\newlabel{sec:tvkf}{{4.5}{13}{State estimation with a time-varying Kalman filter}{subsection.4.5}{}}
-\newlabel{eq:tvkf:aug}{{13}{14}{State estimation with a time-varying Kalman filter}{equation.4.13}{}}
-\newlabel{eq:tvkf:meas}{{14}{14}{State estimation with a time-varying Kalman filter}{equation.4.14}{}}
-\newlabel{eq:tvkf:predict}{{15}{14}{State estimation with a time-varying Kalman filter}{equation.4.15}{}}
-\newlabel{eq:tvkf:predict:z}{{15a}{14}{State estimation with a time-varying Kalman filter}{equation.4.1}{}}
-\newlabel{eq:tvkf:predict:P}{{15b}{14}{State estimation with a time-varying Kalman filter}{equation.4.2}{}}
-\newlabel{eq:tvkf:update}{{16}{14}{State estimation with a time-varying Kalman filter}{equation.4.16}{}}
-\newlabel{eq:tvkf:update:S}{{16a}{14}{State estimation with a time-varying Kalman filter}{equation.4.1}{}}
-\newlabel{eq:tvkf:update:K}{{16b}{14}{State estimation with a time-varying Kalman filter}{equation.4.2}{}}
-\newlabel{eq:tvkf:update:z}{{16c}{14}{State estimation with a time-varying Kalman filter}{equation.4.3}{}}
-\newlabel{eq:tvkf:update:P}{{16d}{14}{State estimation with a time-varying Kalman filter}{equation.4.4}{}}
+\newlabel{sec:method}{{3}{4}{Offset-free Koopman MPC}{section.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Architecture of the deep Koopman operator for a non-autonomous system with the linear approximation of the output map. This approximation is required for the MPC problem to remain a quadratic program.}}{5}{figure.caption.2}\protected@file@percent }
+\newlabel{fig:DK-linear}{{2}{5}{Architecture of the deep Koopman operator for a non-autonomous system with the linear approximation of the output map. This approximation is required for the MPC problem to remain a quadratic program}{figure.caption.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces  Basic closed-loop control structure of the offset-free MPC. The observer receives the measured output $y$ and the applied input $u$ and delivers the lifted state estimate $\hat  {z}$ and the disturbance estimate $\hat  {d}$. The target optimization receives $\hat  {d}$ together with the setpoint $y_\text  {sp}$ and delivers the steady-state target $\bar  {y}$, and the MPC block receives $\bar  {y}$, $\hat  {z}$, and $\hat  {d}$ and delivers the input $u$ applied to the plant. }}{6}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:close_loop}{{3}{6}{Basic closed-loop control structure of the offset-free MPC. The observer receives the measured output $y$ and the applied input $u$ and delivers the lifted state estimate $\hat {z}$ and the disturbance estimate $\hat {d}$. The target optimization receives $\hat {d}$ together with the setpoint $y_\text {sp}$ and delivers the steady-state target $\bar {y}$, and the MPC block receives $\bar {y}$, $\hat {z}$, and $\hat {d}$ and delivers the input $u$ applied to the plant}{figure.caption.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Standard offset-free Koopman MPC}{6}{subsection.3.1}\protected@file@percent }
+\newlabel{sec:easy-mpc}{{3.1}{6}{Standard offset-free Koopman MPC}{subsection.3.1}{}}
+\newlabel{eq:target:opt}{{6}{6}{Standard offset-free Koopman MPC}{equation.6}{}}
+\newlabel{eq:target:opt:obj}{{6a}{7}{Standard offset-free Koopman MPC}{equation.6alph1}{}}
+\newlabel{eq:target:opt:z}{{6b}{7}{Standard offset-free Koopman MPC}{equation.6alph2}{}}
+\newlabel{eq:target:opt:y}{{6c}{7}{Standard offset-free Koopman MPC}{equation.6alph3}{}}
+\newlabel{eq:target:opt:u}{{6d}{7}{Standard offset-free Koopman MPC}{equation.6alph4}{}}
+\newlabel{eq:target:opt:ycon}{{6e}{7}{Standard offset-free Koopman MPC}{equation.6alph5}{}}
+\newlabel{eq:target:opt:params}{{6f}{7}{Standard offset-free Koopman MPC}{equation.6alph6}{}}
+\newlabel{eq:of:mpc}{{7}{7}{Standard offset-free Koopman MPC}{equation.7}{}}
+\newlabel{eq:of:mpc:obj}{{7a}{7}{Standard offset-free Koopman MPC}{equation.7alph1}{}}
+\newlabel{eq:of:mpc:z}{{7b}{7}{Standard offset-free Koopman MPC}{equation.7alph2}{}}
+\newlabel{eq:of:mpc:y}{{7c}{7}{Standard offset-free Koopman MPC}{equation.7alph3}{}}
+\newlabel{eq:of:mpc:du}{{7d}{7}{Standard offset-free Koopman MPC}{equation.7alph4}{}}
+\newlabel{eq:of:mpc:u}{{7e}{7}{Standard offset-free Koopman MPC}{equation.7alph5}{}}
+\newlabel{eq:of:mpc:ycon}{{7f}{7}{Standard offset-free Koopman MPC}{equation.7alph6}{}}
+\newlabel{eq:of:mpc:init}{{7g}{7}{Standard offset-free Koopman MPC}{equation.7alph7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Linearization of the output mapping}{8}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:linearization}{{3.2}{8}{Linearization of the output mapping}{subsection.3.2}{}}
+\newlabel{eq:linearization}{{8}{8}{Linearization of the output mapping}{equation.8}{}}
+\newlabel{eq:linearization:target}{{8a}{8}{Linearization of the output mapping}{equation.8alph1}{}}
+\newlabel{eq:linearization:state}{{8b}{8}{Linearization of the output mapping}{equation.8alph2}{}}
+\newlabel{eq:linearization:affine}{{12}{9}{Linearization of the output mapping}{equation.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Target optimization}{9}{subsection.3.3}\protected@file@percent }
+\newlabel{eq:cs:target}{{13}{9}{Target optimization}{equation.13}{}}
+\newlabel{eq:cs:target:obj}{{13a}{10}{Target optimization}{equation.13alph1}{}}
+\newlabel{eq:cs:target:z}{{13b}{10}{Target optimization}{equation.13alph2}{}}
+\newlabel{eq:cs:target:y}{{13c}{10}{Target optimization}{equation.13alph3}{}}
+\newlabel{eq:cs:target:u}{{13d}{10}{Target optimization}{equation.13alph4}{}}
+\newlabel{eq:cs:target:ycon}{{13e}{10}{Target optimization}{equation.13alph5}{}}
+\newlabel{eq:cs:target:params}{{13f}{10}{Target optimization}{equation.13alph6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Dynamic optimization}{10}{subsection.3.4}\protected@file@percent }
+\newlabel{sec:method:mpc}{{3.4}{10}{Dynamic optimization}{subsection.3.4}{}}
+\newlabel{eq:cs:mpc}{{14}{11}{Dynamic optimization}{equation.14}{}}
+\newlabel{eq:cs:mpc:obj}{{14a}{11}{Dynamic optimization}{equation.14alph1}{}}
+\newlabel{eq:cs:mpc:z}{{14b}{11}{Dynamic optimization}{equation.14alph2}{}}
+\newlabel{eq:cs:mpc:y}{{14c}{11}{Dynamic optimization}{equation.14alph3}{}}
+\newlabel{eq:cs:mpc:du}{{14d}{11}{Dynamic optimization}{equation.14alph4}{}}
+\newlabel{eq:cs:mpc:u}{{14e}{11}{Dynamic optimization}{equation.14alph5}{}}
+\newlabel{eq:cs:mpc:ycon}{{14f}{11}{Dynamic optimization}{equation.14alph6}{}}
+\newlabel{eq:cs:mpc:init}{{14g}{11}{Dynamic optimization}{equation.14alph7}{}}
+\newlabel{eq:cs:Qz}{{15}{11}{Dynamic optimization}{equation.15}{}}
+\newlabel{eq:cs:Qz:diff}{{15a}{11}{Dynamic optimization}{equation.15alph1}{}}
+\newlabel{eq:cs:Qz:quad}{{15b}{11}{Dynamic optimization}{equation.15alph2}{}}
+\newlabel{eq:cs:Qz:def}{{15c}{11}{Dynamic optimization}{equation.15alph3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Closed-loop control structure}{12}{subsection.3.5}\protected@file@percent }
+\newlabel{sec:method:cl}{{3.5}{12}{Closed-loop control structure}{subsection.3.5}{}}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces Closed-loop control with nonlinear output mapping and linearization at the previous target}}{12}{algorithm.1}\protected@file@percent }
+\newlabel{alg:closed-loop}{{1}{12}{Closed-loop control with nonlinear output mapping and linearization at the previous target}{algorithm.1}{}}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {2}{\ignorespaces Closed-loop control with nonlinear output mapping and linearization at the current state estimate}}{13}{algorithm.2}\protected@file@percent }
+\newlabel{alg:closed-loop-state}{{2}{13}{Closed-loop control with nonlinear output mapping and linearization at the current state estimate}{algorithm.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6}State estimation with a time-varying Kalman filter}{14}{subsection.3.6}\protected@file@percent }
+\newlabel{sec:tvkf}{{3.6}{14}{State estimation with a time-varying Kalman filter}{subsection.3.6}{}}
+\newlabel{eq:tvkf:aug}{{16}{14}{State estimation with a time-varying Kalman filter}{equation.16}{}}
+\newlabel{eq:tvkf:meas}{{17}{14}{State estimation with a time-varying Kalman filter}{equation.17}{}}
+\newlabel{eq:tvkf:predict}{{18}{14}{State estimation with a time-varying Kalman filter}{equation.18}{}}
+\newlabel{eq:tvkf:predict:z}{{18a}{14}{State estimation with a time-varying Kalman filter}{equation.18alph1}{}}
+\newlabel{eq:tvkf:predict:P}{{18b}{14}{State estimation with a time-varying Kalman filter}{equation.18alph2}{}}
+\newlabel{eq:tvkf:update}{{19}{14}{State estimation with a time-varying Kalman filter}{equation.19}{}}
+\newlabel{eq:tvkf:update:S}{{19a}{14}{State estimation with a time-varying Kalman filter}{equation.19alph1}{}}
+\newlabel{eq:tvkf:update:K}{{19b}{14}{State estimation with a time-varying Kalman filter}{equation.19alph2}{}}
+\newlabel{eq:tvkf:update:z}{{19c}{14}{State estimation with a time-varying Kalman filter}{equation.19alph3}{}}
+\newlabel{eq:tvkf:update:P}{{19d}{14}{State estimation with a time-varying Kalman filter}{equation.19alph4}{}}
 \citation{liu2009distributed}
 \citation{li2019dynamic}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Block-diagonal deep Koopman transformation}{15}{subsection.4.6}\protected@file@percent }
-\newlabel{sec:blockdiag}{{4.6}{15}{Block-diagonal deep Koopman transformation}{subsection.4.6}{}}
-\newlabel{eq:bd:A}{{17}{15}{Block-diagonal deep Koopman transformation}{equation.4.17}{}}
-\newlabel{eq:bd:BCz}{{18}{15}{Block-diagonal deep Koopman transformation}{equation.4.18}{}}
-\newlabel{eq:bd:H}{{19}{15}{Block-diagonal deep Koopman transformation}{equation.4.19}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5}Identification}{15}{section.5}\protected@file@percent }
-\newlabel{sec:ident}{{5}{15}{Identification}{section.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Reactor--reactor--separator process}{15}{subsection.5.1}\protected@file@percent }
+\newlabel{sec:blockdiag}{{1}{15}{Numerical conditioning}{remark.1}{}}
+\newlabel{eq:bd:A}{{20}{15}{Numerical conditioning}{equation.20}{}}
+\newlabel{eq:bd:BCz}{{21}{15}{Numerical conditioning}{equation.21}{}}
+\newlabel{eq:bd:H}{{22}{15}{Numerical conditioning}{equation.22}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Identification}{15}{section.4}\protected@file@percent }
+\newlabel{sec:ident}{{4}{15}{Identification}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Reactor--reactor--separator process}{15}{subsection.4.1}\protected@file@percent }
 \citation{li2019dynamic}
 \citation{li2019dynamic}
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Manipulated variables of the reactor--separator plant, with the nominal operating point of\nobreakspace  {}\cite  {li2019dynamic} and the box used for the identification experiment.\relax }}{16}{table.caption.4}\protected@file@percent }
-\newlabel{tab:cstr-sep-inputs}{{1}{16}{Manipulated variables of the reactor--separator plant, with the nominal operating point of~\cite {li2019dynamic} and the box used for the identification experiment.\relax }{table.caption.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Identification data}{16}{subsection.5.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Manipulated variables of the reactor--separator plant, with the nominal operating point of~\cite  {li2019dynamic} and the box used for the identification experiment.}}{16}{table.caption.4}\protected@file@percent }
+\newlabel{tab:cstr-sep-inputs}{{1}{16}{Manipulated variables of the reactor--separator plant, with the nominal operating point of~\cite {li2019dynamic} and the box used for the identification experiment}{table.caption.4}{}}
 \citation{van2012subspace}
 \citation{armenise2018sippy}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Subspace model}{17}{subsection.5.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Koopman models}{17}{subsection.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Identification data}{17}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Subspace model}{17}{subsection.4.3}\protected@file@percent }
 \citation{akiba2019optuna}
 \citation{paszke2019pytorch}
 \citation{Neuromancer2023}
 \citation{lusch2018deep}
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Selected hyperparameters of the Koopman models. The columns are the model with the linear decoder and the model with the nonlinear decoder. The number of trainable parameters and the spectral radius are properties of the model selected by the search.\relax }}{18}{table.caption.5}\protected@file@percent }
-\newlabel{tab:koopman-hpo}{{2}{18}{Selected hyperparameters of the Koopman models. The columns are the model with the linear decoder and the model with the nonlinear decoder. The number of trainable parameters and the spectral radius are properties of the model selected by the search.\relax }{table.caption.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Open-loop accuracy on the test data}{18}{subsection.5.5}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Open-loop prediction accuracy on the test data, measured by the MAE against the noise-free plant outputs. The last column is the sum of the MAEs of the four standardized outputs, which is the criterion on which the models are directly comparable.\relax }}{19}{table.caption.7}\protected@file@percent }
-\newlabel{tab:ident-accuracy}{{3}{19}{Open-loop prediction accuracy on the test data, measured by the MAE against the noise-free plant outputs. The last column is the sum of the MAEs of the four standardized outputs, which is the criterion on which the models are directly comparable.\relax }{table.caption.7}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Control setup}{19}{section.6}\protected@file@percent }
-\newlabel{sec:control-setup}{{6}{19}{Control setup}{section.6}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Open-loop predictions of the identified models on the first four input steps of the test data. The \textbf  {black} solid line is the noise-free plant, the dash-dotted \textcolor {deepkoopman}{red} line is the Koopman model with the nonlinear decoder, the dashed \textcolor {koopmanc}{orange} line is the Koopman model with the linear decoder, and the dotted \textcolor {parsimk}{green} line is the N4SID model.\relax }}{20}{figure.caption.6}\protected@file@percent }
-\newlabel{fig:ident-test}{{4}{20}{Open-loop predictions of the identified models on the first four input steps of the test data. The \textbf {black} solid line is the noise-free plant, the dash-dotted \textcolor {deepkoopman}{red} line is the Koopman model with the nonlinear decoder, the dashed \textcolor {koopmanc}{orange} line is the Koopman model with the linear decoder, and the dotted \textcolor {parsimk}{green} line is the N4SID model.\relax }{figure.caption.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Koopman models}{18}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Open-loop accuracy on the test data}{18}{subsection.4.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Open-loop predictions of the identified models on the first four input steps of the test data. The \textbf  {black} solid line is the noise-free plant, the dash-dotted \textcolor {deepkoopman}{red} line is the Koopman model with the nonlinear decoder, the dashed \textcolor {koopmanc}{orange} line is the Koopman model with the linear decoder, and the dotted \textcolor {parsimk}{green} line is the N4SID model.}}{19}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:ident-test}{{4}{19}{Open-loop predictions of the identified models on the first four input steps of the test data. The \textbf {black} solid line is the noise-free plant, the dash-dotted \textcolor {deepkoopman}{red} line is the Koopman model with the nonlinear decoder, the dashed \textcolor {koopmanc}{orange} line is the Koopman model with the linear decoder, and the dotted \textcolor {parsimk}{green} line is the N4SID model}{figure.caption.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Selected hyperparameters of the Koopman models. The columns are the model with the linear decoder and the model with the nonlinear decoder. The number of trainable parameters and the spectral radius are properties of the model selected by the search.}}{20}{table.caption.5}\protected@file@percent }
+\newlabel{tab:koopman-hpo}{{2}{20}{Selected hyperparameters of the Koopman models. The columns are the model with the linear decoder and the model with the nonlinear decoder. The number of trainable parameters and the spectral radius are properties of the model selected by the search}{table.caption.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Control setup}{20}{section.5}\protected@file@percent }
+\newlabel{sec:control-setup}{{5}{20}{Control setup}{section.5}{}}
 \citation{li2019dynamic}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Simulation scenario and disturbances}{21}{subsection.6.1}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Schedule of the closed-loop campaign. Each row lists the output setpoints and the fresh-feed conditions in force from the given time onwards, and the simulation ends at $t = 1000\,\text  {s}$. The feed conditions act on the plant only and are not measured by any controller.\relax }}{22}{table.caption.8}\protected@file@percent }
-\newlabel{tab:campaign}{{4}{22}{Schedule of the closed-loop campaign. Each row lists the output setpoints and the fresh-feed conditions in force from the given time onwards, and the simulation ends at $t = 1000\,\text {s}$. The feed conditions act on the plant only and are not measured by any controller.\relax }{table.caption.8}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Tuning}{22}{subsection.6.2}\protected@file@percent }
-\newlabel{eq:cl:weights}{{20}{22}{Tuning}{equation.6.20}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Observers}{22}{subsection.6.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Open-loop prediction accuracy on the test data, measured by the MAE against the noise-free plant outputs. The last column is the sum of the MAEs of the four standardized outputs, which is the criterion on which the models are directly comparable.}}{21}{table.caption.7}\protected@file@percent }
+\newlabel{tab:ident-accuracy}{{3}{21}{Open-loop prediction accuracy on the test data, measured by the MAE against the noise-free plant outputs. The last column is the sum of the MAEs of the four standardized outputs, which is the criterion on which the models are directly comparable}{table.caption.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Simulation scenario and disturbances}{21}{subsection.5.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Schedule of the closed-loop campaign. Each row lists the output setpoints and the fresh-feed conditions in force from the given time onwards, and the simulation ends at $t = 1000\,\text  {s}$. The feed conditions act on the plant only and are not measured by any controller.}}{22}{table.caption.8}\protected@file@percent }
+\newlabel{tab:campaign}{{4}{22}{Schedule of the closed-loop campaign. Each row lists the output setpoints and the fresh-feed conditions in force from the given time onwards, and the simulation ends at $t = 1000\,\text {s}$. The feed conditions act on the plant only and are not measured by any controller}{table.caption.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}MPC setup and tuning}{22}{subsection.5.2}\protected@file@percent }
+\newlabel{eq:cl:weights}{{23}{22}{MPC setup and tuning}{equation.23}{}}
 \citation{gurobi}
 \citation{paszke2019pytorch}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Evaluation}{23}{subsection.6.4}\protected@file@percent }
-\newlabel{eq:cl:obj}{{21}{23}{Evaluation}{equation.6.21}{}}
-\newlabel{eq:cl:obj:y}{{21a}{23}{Evaluation}{equation.6.1}{}}
-\newlabel{eq:cl:obj:du}{{21b}{23}{Evaluation}{equation.6.2}{}}
-\newlabel{eq:cl:obj:u}{{21c}{23}{Evaluation}{equation.6.3}{}}
-\newlabel{eq:cl:obj:sum}{{21d}{23}{Evaluation}{equation.6.4}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {7}Closed-loop results}{23}{section.7}\protected@file@percent }
-\newlabel{sec:Results}{{7}{23}{Closed-loop results}{section.7}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Closed-loop performance in the original setup\nobreakspace  {}\eqref  {eq:cl:weights}. The three parts of the objective function are the ones defined in\nobreakspace  {}\eqref  {eq:cl:obj}, and the last column is normalized so that $100\%$ stands for the performance of the N4SID controller.\relax }}{24}{table.caption.11}\protected@file@percent }
-\newlabel{tab:cl-original}{{5}{24}{Closed-loop performance in the original setup~\eqref {eq:cl:weights}. The three parts of the objective function are the ones defined in~\eqref {eq:cl:obj}, and the last column is normalized so that $100\%$ stands for the performance of the N4SID controller.\relax }{table.caption.11}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Closed-loop outputs of the simulation scenario. The black dashed line is the setpoint, the dotted \textcolor {parsimk}{green} line is the MPC using the N4SID model, the dashed \textcolor {koopmanc}{orange} line is the MPC using the Koopman model with the linear decoder, the dashed \textcolor {koopmanb}{purple} line is the proposed formulation linearized at the current state estimate, and the dash-dotted \textcolor {deepkoopman}{red} line is the proposed formulation linearized at the target of the previous sampling instant. The grey vertical lines mark the setpoint changes and the feed disturbances listed in Table\nobreakspace  {}\ref {tab:campaign}.\relax }}{25}{figure.caption.9}\protected@file@percent }
-\newlabel{fig:cl-trajectories}{{5}{25}{Closed-loop outputs of the simulation scenario. The black dashed line is the setpoint, the dotted \textcolor {parsimk}{green} line is the MPC using the N4SID model, the dashed \textcolor {koopmanc}{orange} line is the MPC using the Koopman model with the linear decoder, the dashed \textcolor {koopmanb}{purple} line is the proposed formulation linearized at the current state estimate, and the dash-dotted \textcolor {deepkoopman}{red} line is the proposed formulation linearized at the target of the previous sampling instant. The grey vertical lines mark the setpoint changes and the feed disturbances listed in Table~\ref {tab:campaign}.\relax }{figure.caption.9}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Closed-loop manipulated variables of the simulation scenario. The dotted \textcolor {parsimk}{green} line is the MPC using the N4SID model, the dashed \textcolor {koopmanc}{orange} line is the MPC using the Koopman model with the linear decoder, the dashed \textcolor {koopmanb}{purple} line is the proposed formulation linearized at the current state estimate, and the dash-dotted \textcolor {deepkoopman}{red} line is the proposed formulation linearized at the target of the previous sampling instant. The grey vertical lines mark the setpoint changes and the feed disturbances listed in Table\nobreakspace  {}\ref {tab:campaign}, and the grey bands are the input bounds of Table\nobreakspace  {}\ref {tab:cstr-sep-inputs}.\relax }}{26}{figure.caption.10}\protected@file@percent }
-\newlabel{fig:cl-inputs}{{6}{26}{Closed-loop manipulated variables of the simulation scenario. The dotted \textcolor {parsimk}{green} line is the MPC using the N4SID model, the dashed \textcolor {koopmanc}{orange} line is the MPC using the Koopman model with the linear decoder, the dashed \textcolor {koopmanb}{purple} line is the proposed formulation linearized at the current state estimate, and the dash-dotted \textcolor {deepkoopman}{red} line is the proposed formulation linearized at the target of the previous sampling instant. The grey vertical lines mark the setpoint changes and the feed disturbances listed in Table~\ref {tab:campaign}, and the grey bands are the input bounds of Table~\ref {tab:cstr-sep-inputs}.\relax }{figure.caption.10}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces  Closed-loop objective $J$ divided by the objective of the Koopman controller with the linear decoder at the same tuning. The \textcolor {koopmanc}{orange} bars are the linear decoder, the \textcolor {deepkoopman}{red} bars the proposed formulation linearized at the previous target, and the \textcolor {koopmanb}{purple} bars the proposed formulation linearized at the current state estimate.\relax }}{27}{figure.caption.12}\protected@file@percent }
-\newlabel{fig:cl-cost-bars}{{7}{27}{Closed-loop objective $J$ divided by the objective of the Koopman controller with the linear decoder at the same tuning. The \textcolor {koopmanc}{orange} bars are the linear decoder, the \textcolor {deepkoopman}{red} bars the proposed formulation linearized at the previous target, and the \textcolor {koopmanb}{purple} bars the proposed formulation linearized at the current state estimate.\relax }{figure.caption.12}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {8}Discussion}{28}{section.8}\protected@file@percent }
-\newlabel{sec:discussion}{{8}{28}{Discussion}{section.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Observer setup and tuning}{23}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Performance criteria}{23}{subsection.5.4}\protected@file@percent }
+\newlabel{eq:cl:obj}{{24}{23}{Performance criteria}{equation.24}{}}
+\newlabel{eq:cl:obj:y}{{24a}{23}{Performance criteria}{equation.24alph1}{}}
+\newlabel{eq:cl:obj:du}{{24b}{23}{Performance criteria}{equation.24alph2}{}}
+\newlabel{eq:cl:obj:u}{{24c}{23}{Performance criteria}{equation.24alph3}{}}
+\newlabel{eq:cl:obj:sum}{{24d}{23}{Performance criteria}{equation.24alph4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Closed-loop results}{24}{section.6}\protected@file@percent }
+\newlabel{sec:Results}{{6}{24}{Closed-loop results}{section.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Closed-loop performance in the original setup~\eqref  {eq:cl:weights}. The three parts of the objective function are the ones defined in~\eqref  {eq:cl:obj}, and the last column is normalized so that $100\%$ stands for the performance of the N4SID controller.}}{24}{table.caption.11}\protected@file@percent }
+\newlabel{tab:cl-original}{{5}{24}{Closed-loop performance in the original setup~\eqref {eq:cl:weights}. The three parts of the objective function are the ones defined in~\eqref {eq:cl:obj}, and the last column is normalized so that $100\%$ stands for the performance of the N4SID controller}{table.caption.11}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Closed-loop outputs of the simulation scenario. The black dashed line is the setpoint, the dotted \textcolor {parsimk}{green} line is the MPC using the N4SID model, the dashed \textcolor {koopmanc}{orange} line is the MPC using the Koopman model with the linear decoder, the dashed \textcolor {koopmanb}{purple} line is the proposed formulation linearized at the current state estimate, and the dash-dotted \textcolor {deepkoopman}{red} line is the proposed formulation linearized at the target of the previous sampling instant. The grey vertical lines mark the setpoint changes and the feed disturbances listed in Table~\ref {tab:campaign}.}}{25}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:cl-trajectories}{{5}{25}{Closed-loop outputs of the simulation scenario. The black dashed line is the setpoint, the dotted \textcolor {parsimk}{green} line is the MPC using the N4SID model, the dashed \textcolor {koopmanc}{orange} line is the MPC using the Koopman model with the linear decoder, the dashed \textcolor {koopmanb}{purple} line is the proposed formulation linearized at the current state estimate, and the dash-dotted \textcolor {deepkoopman}{red} line is the proposed formulation linearized at the target of the previous sampling instant. The grey vertical lines mark the setpoint changes and the feed disturbances listed in Table~\ref {tab:campaign}}{figure.caption.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Closed-loop manipulated variables of the simulation scenario. The dotted \textcolor {parsimk}{green} line is the MPC using the N4SID model, the dashed \textcolor {koopmanc}{orange} line is the MPC using the Koopman model with the linear decoder, the dashed \textcolor {koopmanb}{purple} line is the proposed formulation linearized at the current state estimate, and the dash-dotted \textcolor {deepkoopman}{red} line is the proposed formulation linearized at the target of the previous sampling instant. The grey vertical lines mark the setpoint changes and the feed disturbances listed in Table~\ref {tab:campaign}, and the grey bands are the input bounds of Table~\ref {tab:cstr-sep-inputs}.}}{26}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:cl-inputs}{{6}{26}{Closed-loop manipulated variables of the simulation scenario. The dotted \textcolor {parsimk}{green} line is the MPC using the N4SID model, the dashed \textcolor {koopmanc}{orange} line is the MPC using the Koopman model with the linear decoder, the dashed \textcolor {koopmanb}{purple} line is the proposed formulation linearized at the current state estimate, and the dash-dotted \textcolor {deepkoopman}{red} line is the proposed formulation linearized at the target of the previous sampling instant. The grey vertical lines mark the setpoint changes and the feed disturbances listed in Table~\ref {tab:campaign}, and the grey bands are the input bounds of Table~\ref {tab:cstr-sep-inputs}}{figure.caption.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces  Closed-loop objective $J$ divided by the objective of the Koopman controller with the linear decoder at the same tuning. The \textcolor {koopmanc}{orange} bars are the linear decoder, the \textcolor {deepkoopman}{red} bars the proposed formulation linearized at the previous target, and the \textcolor {koopmanb}{purple} bars the proposed formulation linearized at the current state estimate.}}{27}{figure.caption.12}\protected@file@percent }
+\newlabel{fig:cl-cost-bars}{{7}{27}{Closed-loop objective $J$ divided by the objective of the Koopman controller with the linear decoder at the same tuning. The \textcolor {koopmanc}{orange} bars are the linear decoder, the \textcolor {deepkoopman}{red} bars the proposed formulation linearized at the previous target, and the \textcolor {koopmanb}{purple} bars the proposed formulation linearized at the current state estimate}{figure.caption.12}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Discussion}{28}{section.7}\protected@file@percent }
+\newlabel{sec:discussion}{{7}{28}{Discussion}{section.7}{}}
 \bibstyle{elsarticle-harv}
 \bibdata{bibfile}
 \bibcite{akiba2019optuna}{{1}{2019}{{Akiba et~al.}}{{Akiba, Sano, Yanase, Ohta and Koyama}}}
 \bibcite{armenise2018sippy}{{2}{2018}{{Armenise et~al.}}{{Armenise, Bacci~di Capaci, Vaccari and Pannocchia}}}
-\@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{29}{section.9}\protected@file@percent }
 \bibcite{chen2022offset}{{3}{2022}{{Chen et~al.}}{{Chen, Dang and Han}}}
 \bibcite{Neuromancer2023}{{4}{2023}{{Drgo{\v {n}}a et~al.}}{{Drgo{\v {n}}a, Tuor, Koch, Shapiro and Vrabie}}}
 \bibcite{gurobi}{{5}{2024}{{Gurobi Optimization, LLC}}{{}}}
@@ -178,6 +166,7 @@
 \bibcite{korda2018linear}{{8}{2018}{{Korda and Mezi{\'c}}}{{}}}
 \bibcite{li2019dynamic}{{9}{2019}{{Li and Swartz}}{{}}}
 \bibcite{liu2009distributed}{{10}{2009}{{Liu et~al.}}{{Liu, Mu\~{n}oz de~la Pe\~{n}a and Christofides}}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion}{30}{section.8}\protected@file@percent }
 \bibcite{lusch2018deep}{{11}{2018}{{Lusch et~al.}}{{Lusch, Kutz and Brunton}}}
 \bibcite{mezic2005spectral}{{12}{2005}{{Mezi{\'c}}}{{}}}
 \bibcite{pan2024offset}{{13}{2024}{{Pan et~al.}}{{Pan, Li and Dong}}}

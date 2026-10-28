@@ -105,6 +105,7 @@
 \usepackage{xfrac}
 %\tikzexternalize
 \newcommand{\R}{\mathbb{R}}
+\newcommand{\MHcom}[1]{\textcolor{blue}{#1}}
 \newcommand{\includetikz}[1]{%
 \tikzifexternalizing{%
 \def\DOIT{1}%
@@ -224,6 +225,8 @@
 %%
 \section{Introduction}
 \label{sec:intro}
+\todo{Intro}
+More recently, neural networks have been used to approximate the lifting functions, so that the lifted system evolves linearly. These algorithms were developed not only for autonomous systems but also for systems with control~\citep{kaiser2021data}. The Koopman operator was integrated intoh the MPC by~\cite{korda2018linear}, and in recent years almost every kind of MPC has been reformulated to accept an approximation of the Koopman operator, mostly represented as a linear time-invariant (LTI) system in the state-space form. The offset-free version is no exception. \cite{chen2022offset} applied the offset-free control to a soft robot, while~\cite{pan2024offset} applied the same methodology to thermal regulation, which is an application closer to the process control.
 
 \section{Preliminaries and notation}
 \label{sec:Preliminaries}
@@ -231,9 +234,9 @@
 In this section, we present the preliminary concepts used throughout this paper, namely the offset-free model predictive control (MPC) framework and the Koopman operator theory.
  
 \subsection{Offset-free MPC}
-In this subsection, we present the standard offset-free MPC framework introduced by~\cite{pannocchia2003disturbance}. The framework consists of three parts, namely a state observer, a target optimization, and a dynamic optimization. Together they introduce an integral action into the MPC, which mitigates the process-model mismatch and ensures offset-free control in the steady state. Without this compensation, the closed loop does not reach a reference other than the origin, because the predictions are made with a model that differs from the plant.
+In this subsection, we present the standard offset-free MPC framework introduced by~\cite{pannocchia2003disturbance}. The framework consists of three parts, a state observer, a target optimization, and a dynamic optimization. Together they introduce an integral action into the MPC, which compensates the process-model mismatch and ensures offset-free control in the steady state. Without this framework, the predictions are made with a model that differs from the plant causing an offset.
 
-The offset-free augmented system can be written in the following state-space form, including the disturbance input matrix $B_d$ and disturbance output matrix $C_d$:
+The offset-free framework considers an augmented system in the following state-space form, including the disturbance input matrix $B_d$ and disturbance output matrix $C_d$:
 \begin{equation}
   \label{eq:of:ss}
   \begin{bmatrix}
@@ -268,7 +271,7 @@ The offset-free augmented system can be written in the following state-space for
 where $x_k$ is the original system state, $d_k$ is the estimated constant disturbance, $u_k$ is the control input, $y_k$ is the output, $A$, $B$, and $C$ are the original state-space matrices, $B_d$ and $C_d$ encode how the disturbance enters the state and output equations, and $I$ is the identity matrix.
 Here, $n_x$, $n_u$, $n_y$, and $n_d$ denote the state, input, output, and disturbance dimensions, respectively, so that $x_k \in \mathbb{R}^{n_x}$, $u_k \in \mathbb{R}^{n_u}$, $y_k \in \mathbb{R}^{n_y}$, $d_k \in \mathbb{R}^{n_d}$, $A \in \mathbb{R}^{n_x \times n_x}$, $B \in \mathbb{R}^{n_x \times n_u}$, $C \in \mathbb{R}^{n_y \times n_x}$, $B_d \in \mathbb{R}^{n_x \times n_d}$, $C_d \in \mathbb{R}^{n_y \times n_d}$, and $I \in \mathbb{R}^{n_d \times n_d}$.
 
-For offset-free behavior, the number of disturbances $n_d$ must be less than or equal to the number of measurements $n_y$. Note that offset-free tracking is achieved in at most as many outputs as there are estimated disturbances. For the case $n_d = n_y$, the choice of the matrices $B_d$ and $C_d$ has to satisfy the necessary condition
+For offset-free behavior, the number of disturbances $n_d$ must be less than or equal to the number of measurements $n_y$. Offset-free tracking is possible for at most $n_d$ outputs, where $n_d$ is the number of estimated disturbances. For the case $n_d = n_y$, the choice of the matrices $B_d$ and $C_d$ has to satisfy the necessary condition
 \begin{equation}
   \label{eq:of:rank}
   \operatorname{rank}
@@ -278,10 +281,10 @@ For offset-free behavior, the number of disturbances $n_d$ must be less than or 
   \end{bmatrix}
   = n_x + n_y.
 \end{equation}
-Neither the state nor the disturbance is measured, and both are therefore reconstructed by the observer before the two optimization problems are solved at each sampling instant.
+At each sampling instant, the observer estimates the state and disturbance from the measured outputs and applied inputs. The target optimization then computes a feasible steady-state state and input that bring the predicted output as close as possible to the reference while accounting for the estimated disturbance. Finally, the dynamic optimization computes an input sequence that drives the system towards this target while satisfying the constraints. Only the first input is applied, and the procedure is repeated at the next sampling instant. 
 
 \subsection{Koopman operator}
-The Koopman operator theory was introduced by~\cite{koopman1931hamiltonian} and popularized by~\cite{mezic2005spectral}. The theory represents a nonlinear system exactly by a linear operator, by lifting its states or measurements into an infinite-dimensional space in which the lifted variables evolve linearly.
+The Koopman operator theory was introduced by~\cite{koopman1931hamiltonian} and popularized by~\cite{mezic2005spectral}. The theory represents a nonlinear system in a linear way, by lifting its states or measurements into an infinite-dimensional space in which the lifted variables evolve linearly.
 \todo{Intro?}
 
 Consider the nonlinear discrete-time system with control
@@ -289,24 +292,24 @@ Consider the nonlinear discrete-time system with control
   \label{eq:koopman:sys}
   x_{k+1} = f(x_k, u_k),
 \end{equation}
-where $f : \mathbb{R}^{n_x} \times \mathbb{R}^{n_u} \to \mathbb{R}^{n_x}$ is the nonlinear transition map of the system. For such a system the Koopman operator $\mathcal{K}$ is defined on an extended state space that carries the whole sequence of the future inputs~\citep{korda2018linear}, and it advances the lifting functions, also called the observables, by one step along the trajectories of~\eqref{eq:koopman:sys}, which is written as
+where $f : \mathbb{R}^{n_x} \times \mathbb{R}^{n_u} \to \mathbb{R}^{n_x}$ is the nonlinear transition map of the system. For such a system the Koopman operator $\mathcal{K}$ is defined on an extended state space that involves the whole sequence of the future inputs~\citep{korda2018linear}, and it advances the lifting functions, also called the observables, by one step along the trajectories of~\eqref{eq:koopman:sys}, which is written as
 \begin{equation}
   \label{eq:koopman:def}
   \left( \mathcal{K} \psi \right)(x_k,\, \mathbf{u}_k) = \psi\!\left( f\!\left(x_k,\, \mathbf{u}_k(0)\right),\; \mathcal{S}\mathbf{u}_k \right), \quad \forall \psi \in \mathcal{F},
 \end{equation}
-where $\psi : \mathbb{R}^{n_x} \times \ell(\mathcal{U}) \to \mathbb{R}$ is a scalar lifting function, $\mathcal{F}$ is the space of the lifting functions on which $\mathcal{K}$ is defined, $\mathbf{u}_k \in \ell(\mathcal{U})$ is the sequence of the inputs applied from the step $k$ onwards, $\ell(\mathcal{U})$ is the space of such sequences taking values in the input constraint set $\mathcal{U}$, $\mathbf{u}_k(0)$ is the input applied at the step $k$, and $\mathcal{S}$ is the left shift operator defined by $(\mathcal{S}\mathbf{u}_k)(i) = \mathbf{u}_k(i+1)$. The operator $\mathcal{K}$ is linear even though the map $f$ is not, and this linearity is obtained at the price of an infinite-dimensional $\mathcal{F}$ and of a state space that carries the entire input sequence.
+where $\psi : \mathbb{R}^{n_x} \times \ell(\mathcal{U}) \to \mathbb{R}$ is a scalar lifting function, $\mathcal{F}$ is the space of the lifting functions on which $\mathcal{K}$ is defined, $\mathbf{u}_k \in \ell(\mathcal{U})$ is the sequence of the inputs applied from the step $k$ onwards, $\ell(\mathcal{U})$ is the space of such sequences taking values in the input constraint set $\mathcal{U}$, $\mathbf{u}_k(0)$ is the input applied at the step $k$, and $\mathcal{S}$ is the left shift operator defined by $(\mathcal{S}\mathbf{u}_k)(i) = \mathbf{u}_k(i+1)$. The Koopman operator $\mathcal{K}$ is linear in the observables, even when the system dynamics are nonlinear. In this formulation, the observable space is generally infinite-dimensional, and the extended state includes the current and future inputs.
 
-Any practical use of~\eqref{eq:koopman:def} therefore restricts $\mathcal{F}$ to the span of $n_z$ lifting functions of the state alone, which are collected in a single vector-valued map, giving
+In this work, we use $n_z$ state-dependent lifting functions , which are collected in a single vector-valued map, giving
 \begin{equation}
   \label{eq:koopman:lift}
   z_k = g(x_k) = \left[ \psi_1(x_k),\; \ldots,\; \psi_{n_z}(x_k) \right]^\intercal,
 \end{equation}
-where $g$ is the vector-valued lifting map that collects the $n_z$ retained lifting functions and $z_k \in \mathbb{R}^{n_z}$ is the lifted state. Under this restriction, and with the dependence on the input assumed to be affine, the operator $\mathcal{K}$ reduces to a finite-dimensional linear model in the lifted coordinates that is driven by the input through a constant matrix, which is the structure stated in Sec.~\ref{sec:easy-mpc} and the one that keeps the MPC problem a quadratic program. The model is exact only if the span of $\psi_1, \ldots, \psi_{n_z}$ is invariant under $\mathcal{K}$, so the choice of the lifting functions determines its accuracy, which is why they are identified from data in this work rather than picked from a fixed library. The state $x_k$ of the controlled plant is not measured here, and the lifting map is consequently evaluated at the measured output, $z_k = g(y_k)$ with $g : \mathbb{R}^{n_y} \to \mathbb{R}^{n_z}$.
+where $g$ is the vector-valued lifting map that collects the $n_z$ retained lifting functions and $z_k \in \mathbb{R}^{n_z}$ is the lifted state. We approximate the lifted dynamics by a finite-dimensional linear model with a constant input matrix. This model is illustrated in Fig.~\ref{fig:DK-nonautonomous} and used in Sec.~\ref{sec:easy-mpc}. With a linear output map, quadratic costs, and linear constraints, the resulting MPC problem is a quadratic program. The model is exact only if the span of $\psi_1, \ldots, \psi_{n_z}$ is invariant under $\mathcal{K}$, so the choice of the lifting functions determines its accuracy, which is why they are identified from data in this work rather than picked from a fixed library. The state $x_k$ of the controlled plant is not measured here, and the lifting map is consequently evaluated at the measured output, $z_k = g(y_k)$ with $g : \mathbb{R}^{n_y} \to \mathbb{R}^{n_z}$.
 
 
-Over the years, many data-driven approximations of the Koopman operator have been proposed, starting with the connection between the dynamic mode decomposition (DMD) and the Koopman operator theory established by~\cite{rowley2009spectral} and extended to the extended DMD (EDMD) by~\cite{williams2015data}. More recently, neural networks have been used to approximate the lifting functions, so that the lifted system evolves linearly. These algorithms were developed not only for autonomous systems but also for systems with control~\citep{kaiser2021data}. The Koopman operator was brought together with the MPC by~\cite{korda2018linear}, and in recent years almost every kind of MPC has been reformulated to accept an approximation of the Koopman operator, mostly represented as a linear time-invariant (LTI) system in the state-space form. The offset-free version is no exception. \cite{chen2022offset} applied the offset-free control to a soft robot, while~\cite{pan2024offset} applied the same methodology to thermal regulation, which is an application closer to the process control.
+Over the years, many data-driven approximations of the Koopman operator have been proposed, starting with the connection between the dynamic mode decomposition (DMD) and the Koopman operator theory established by~\cite{rowley2009spectral} and extended to the extended DMD (EDMD) by~\cite{williams2015data}. 
 
-\todo{Intro?}
+
 
 \begin{figure}
   \centering
@@ -321,16 +324,30 @@ For the purpose of this paper, we use the deep Koopman approximation introduced 
   \centering
   \includegraphics[width=0.95\linewidth]{figures/DK-linear-model.pdf}
   \renewcommand{\gensource}{opus5}%
-  \caption{Architecture of the deep Koopman operator for a nonautonomous system with the linear approximation of the output map. This approximation is required for the MPC problem to remain a quadratic program.}
+  \caption{Architecture of the deep Koopman operator for a non-autonomous system with the linear approximation of the output map. This approximation is required for the MPC problem to remain a quadratic program.}
   \label{fig:DK-linear}
 \end{figure}
 
 % The architectures of those systems can be seen below. \todo{images}
+\MHcom{I changed very short section 3 to be a Subsection of Methodology}
 
 \section{Offset-free Koopman MPC}
+\label{sec:method}
+
+In this section, we present the proposed offset-free Koopman MPC framework\todo{Hybrid KMPC?}. The main drawback of the standard Koopman MPC formulations, whether offset-free, robust, or of any other kind, is that the optimization does not fully exploit the knowledge of the lifted space.
+The prediction is made in the lifted space, but the objective function is expressed in the original space, which is recovered from the lifted state by the linear transformation \(y_k = C z_k\). This recovery is nonlinear by design, \(y_k = h(z_k)\), and it is restricted to a linear map only so that the MPC problem remains a quadratic program. Formulations that do not use this transformation directly, usually rely on augmentation of the lifted state with the measurements, in which case the recovery of the measurements from the lifted state is again linear.
+\todo{Intro w citation?}
+
+We propose a method where the lifted space can be used directly in the objective function, and we derive the corresponding transformation of the weighting matrix.
+The back transformation is thereby eliminated from the objective function of the MPC problem. The MPC is still required to compute the steady-state target and to satisfy the output constraints. For both target optimization and output constraints, we approximate the nonlinear output map by a first-order Taylor expansion.
+
+The proposed approach applies to any Koopman model whose lifting and projection are nonlinear, independently of the concrete identification.
+Either the lifting and the projection are given by one invertible function, as in eDMD, or they are two distinct functions represented by neural networks, as in this work.
+
+\subsection{Standard offset-free Koopman MPC}
 \label{sec:easy-mpc}
 
-In this section, we present the standard offset-free MPC framework that uses the LTI approximation of the Koopman operator as the prediction model. Since the observer is a standard Kalman filter, we discuss mainly the remaining two optimization problems. The LTI approximation keeps the constraints linear and the objective function quadratic, so that the standard MPC formulation applies without modification. The control structure is shown in Fig.~\ref{fig:close_loop}.\todo{Spomenut ze toto je baseline as well as state of the art v koopmanovi?}
+In this section, we present the standard offset-free MPC framework that uses the LTI approximation of the Koopman operator as the prediction model. Since the observer is a standard Kalman filter, we discuss mainly the remaining two optimization problems. The LTI approximation keeps the constraints linear and the objective function quadratic, which enables the use of the standard MPC formulation without modification. The control structure is shown in Fig.~\ref{fig:close_loop}.\todo{Spomenut ze toto je baseline as well as state of the art v koopmanovi?}
 
 \begin{figure}
   \centering
@@ -345,7 +362,7 @@ The target optimization problem computes the steady-state targets $\bar{u}, \bar
 \begin{subequations}
   \label{eq:target:opt}
   \begin{align}
-    \min_{\bar{u}, \bar{z}, \bar{y}} \quad & \; (\bar{y} - y_\text{ref})^\intercal \ui{Q}{y}^\text{t} (\bar{y} - y_\text{ref}) \label{eq:target:opt:obj}, \\
+    \min_{\bar{u}, \bar{z}, \bar{y}} \quad & \; (\bar{y} - y_\text{ref})^\intercal \bar{{Q}}_{\text{y}} (\bar{y} - y_\text{ref}) \label{eq:target:opt:obj}, \\
     \text{s.t.} \quad & \; \bar{z} = A\bar{z} + B\bar{u} \label{eq:target:opt:z}, \\
     & \; \bar{y} = C\bar{z} + d \label{eq:target:opt:y}, \\
     & \; u_{\min} \leq \bar{u} \leq u_{\max} \label{eq:target:opt:u}, \\
@@ -353,7 +370,7 @@ The target optimization problem computes the steady-state targets $\bar{u}, \bar
     & \; d = \hat{d}(t), \quad y_\text{ref} = y_\text{sp}(t), \label{eq:target:opt:params}
   \end{align}
 \end{subequations}
-where $\bar{u} \in \mathbb{R}^{n_u}$, $\bar{z} \in \mathbb{R}^{n_z}$, and $\bar{y} \in \mathbb{R}^{n_y}$ are the steady-state input, lifted state, and output, respectively; $\ui{Q}{y}^\text{t} \succ 0$ is the output weight of the target optimization, which is tuned separately from the weights of the MPC problem; $A \in \mathbb{R}^{n_z \times n_z}$, $B \in \mathbb{R}^{n_z \times n_u}$, $C \in \mathbb{R}^{n_y \times n_z}$ are the state-space matrices of the LTI Koopman model; $d = \hat{d}(t) \in \mathbb{R}^{n_y}$ is the additive output disturbance estimate provided by the Kalman filter; $y_\text{ref} = y_\text{sp}(t)$ is the output setpoint; and $u_{\min}, u_{\max}$, $y_{\min}, y_{\max}$ are the input and output constraint bounds.
+where $\bar{u} \in \mathbb{R}^{n_u}$, $\bar{z} \in \mathbb{R}^{n_z}$, and $\bar{y} \in \mathbb{R}^{n_y}$ are the steady-state input, lifted state, and output, respectively; $\bar{{Q}}_{\text{y}} \succ 0$ is the output weight of the target optimization, which is tuned separately from the weights of the MPC problem; $A \in \mathbb{R}^{n_z \times n_z}$, $B \in \mathbb{R}^{n_z \times n_u}$, $C \in \mathbb{R}^{n_y \times n_z}$ are the state-space matrices of the LTI Koopman model; $d = \hat{d}(t) \in \mathbb{R}^{n_y}$ is the additive output disturbance estimate provided by the Kalman filter; $y_\text{ref} = y_\text{sp}(t)$ is the output setpoint; and $u_{\min}, u_{\max}$, $y_{\min}, y_{\max}$ are the input and output constraint bounds. \MHcom{I suggest we use either yref or ysp in the formulation (3) of the target optimization both are redundant. Also I suggest changing $Q^{\text{t}}$ to $\bar{Q}_y$}
 
 Given the steady-state target $(\bar{u}, \bar{z}, \bar{y})$, the MPC problem is solved at each sampling instant to compute the optimal input sequence over the horizon $N$:
 
@@ -362,31 +379,18 @@ Given the steady-state target $(\bar{u}, \bar{z}, \bar{y})$, the MPC problem is 
   \begin{align}
     \min_{u_0, \ldots, u_{N-1}} \; & \; \sum_{k=0}^{N-1} \left[ (y_k - \bar{y})^\intercal Q_\text{y} (y_k - \bar{y}) + \Delta u_k^\intercal Q_{\Delta\text{u}} \Delta u_k + (u_k - \bar{u})^\intercal Q_\text{u} (u_k - \bar{u}) \right], \label{eq:of:mpc:obj} \\
     \text{s.t.} \;\;\;\; & \; z_{k+1} = A z_k + B u_k, \quad k\in\mathbb{N}_0^{N-1}, \label{eq:of:mpc:z} \\
-    & \; y_k = C z_k + d, \quad k\in\mathbb{N}_0^{N-1}, \label{eq:of:mpc:y} \\
+    & \; y_k = C z_k + d, \quad k\in\mathbb{N}_0^N, \label{eq:of:mpc:y} \\
     & \; \Delta u_k = u_k - u_{k-1}, \quad k\in\mathbb{N}_0^{N-1}, \label{eq:of:mpc:du} \\
     & \; u_{\min} \leq u_k \leq u_{\max}, \quad k\in\mathbb{N}_0^{N-1}, \label{eq:of:mpc:u} \\
-    & \; y_{\min} \leq y_k \leq y_{\max}, \quad k\in\mathbb{N}_0^{N-1}, \label{eq:of:mpc:ycon} \\
+    & \; y_{\min} \leq y_k \leq y_{\max}, \quad k\in\mathbb{N}_0^N, \label{eq:of:mpc:ycon} \\
     & \; z_0 = \hat{z}(t), \quad d = \hat{d}(t), \quad u_{-1} = u(t-T_\text{s}), \label{eq:of:mpc:init}
   \end{align}
 \end{subequations}
-where $N$ is the prediction horizon, $k \in \mathbb{N}_0^{N-1} = \{0, 1, \ldots, N-1\}$ is the prediction step index, and $T_\text{s}$ is the sampling period; $Q_\text{y} \succ 0$ is the output tracking weight matrix, $Q_{\Delta\text{u}} \succ 0$ the input increment weight matrix, and $Q_\text{u} \succeq 0$ the weight on the deviation of the input from its steady-state target; $\Delta u_k$ is the input increment at the step $k$; $\hat{z}(t) \in \mathbb{R}^{n_z}$ is the lifted state estimate provided by the Kalman filter; and $u_{-1} = u(t - T_\text{s})$ is the input applied at the previous sampling instant, used to compute the first increment $\Delta u_0$. The first term of the objective function~\eqref{eq:of:mpc:obj} penalizes the predicted tracking error with respect to the output target, the second term penalizes the movement of the manipulated variables, and the third term keeps the inputs at the steady-state target computed by~\eqref{eq:target:opt}, which resolves the remaining degrees of freedom if the plant has more inputs than outputs. Following the receding-horizon principle, only the first element $u_0^*$ of the optimal sequence is applied to the plant.
+where $N$ is the prediction horizon and $k$ is the prediction step index. The index sets are $\mathbb{N}_0^{N-1} = \{0, 1, \ldots, N-1\}$ and $\mathbb{N}_0^N = \{0, 1, \ldots, N\}$. The sampling period is $T_\text{s}$; $Q_\text{y} \succ 0$ is the output tracking weight matrix, $Q_{\Delta\text{u}} \succ 0$ the input increment weight matrix, and $Q_\text{u} \succeq 0$ the weight on the deviation of the input from its steady-state target; $\Delta u_k$ is the input increment at the step $k$; $\hat{z}(t) \in \mathbb{R}^{n_z}$ is the lifted state estimate provided by the Kalman filter; and $u_{-1} = u(t - T_\text{s})$ is the input applied at the previous sampling instant, used to compute the first increment $\Delta u_0$. The first term of the objective function~\eqref{eq:of:mpc:obj} penalizes the predicted tracking error with respect to the output target, the second term penalizes changes in the control inputs, and the third term keeps the inputs at the steady-state target computed by~\eqref{eq:target:opt}, which resolves the remaining degrees of freedom if the plant has more inputs than outputs. Following the receding-horizon principle, only the first element $u_0^*$ of the optimal sequence is applied to the plant.
 
-
-
-\section{Methodology}
-\label{sec:method}
-
-In this section, we present the proposed offset-free Koopman MPC framework\todo{Hybrid KMPC?}. The main drawback of the current Koopman MPC formulations, whether offset-free, robust, or of any other kind, is that the optimization is carried out without fully exploiting the knowledge of the lifted space.
-The prediction is made in the lifted space, but the objective function is expressed in the original space, which is recovered from the lifted state by the linear transformation \(y_k = C z_k\). This recovery is nonlinear by nature, \(y_k = h(z_k)\), and it is restricted to a linear map only so that the MPC problem remains a quadratic program. Formulations that do not use this transformation directly usually rely on an equivalent one, for example by augmenting the lifted state with the measurements, in which case the recovery of the measurements from the lifted state is again linear.
-\todo{Intro w citation?}
-
-We show that the lifted space can be used directly in the objective function, and we derive the corresponding transformation of the weighting matrix.
-The back transformation is thereby eliminated from the objective function of the MPC problem, while it is still required to compute the steady-state target and to impose the output constraints. In both cases, we approximate it by a first-order Taylor expansion.
-
-The proposed approach applies to any Koopman model whose lifting and projection are nonlinear, independently of the concrete identification.
-Either the lifting and the projection are given by one invertible function, as in eDMD, or they are two distinct functions represented by neural networks, as in this work.
 
 \subsection{Linearization of the output mapping}
+\label{sec:linearization}
 For the control problem, the transformation from the lifted space back to the original space cannot be eliminated completely, because both the steady-state target and the output constraints are expressed in the original variables. We therefore approximate the output mapping by a first-order Taylor expansion, and we consider two linearization points, the target computed at the previous sampling instant and the current state estimate, which gives
 \begin{subequations}
   \label{eq:linearization}
@@ -397,6 +401,20 @@ For the control problem, the transformation from the lifted space back to the or
 \end{subequations}
 where $h : \mathbb{R}^{n_z} \to \mathbb{R}^{n_y}$ is the decoder of the identified model, which acts as the nonlinear output mapping; $H(\cdot) \in \mathbb{R}^{n_y \times n_z}$ is the Jacobian of $h$ evaluated at its argument; and $\bar{z}(t-T_\text{s})$ is the steady-state lifted state computed by the target optimizer at the previous sampling instant.
 
+\MHcom{I suggest replacing the two expansions above with one general approximation and then specifying the two alternative linearization points:
+\begin{equation}
+  y_k = h(z_k) \approx h(\ui{z}{LP}) + H(\ui{z}{LP})\bigl(z_k - \ui{z}{LP}\bigr).
+\end{equation}
+The two controller variants use either
+\begin{equation}
+  \ui{z}{LP} = \bar{z}(t-T_\text{s})
+\end{equation}
+or
+\begin{equation}  
+\ui{z}{LP} = \hat{z}(t).
+\end{equation}
+Each variant uses one of these points. The resulting output approximations generally differ.}
+
 Both expansions are affine in the lifted state, and they differ only in the point at which the decoder and its Jacobian are evaluated. Denoting this point by $\ui{z}{LP}$ and collecting the two terms that do not depend on $z_k$ into a single offset, the output equation reads
 \begin{equation}
   \label{eq:linearization:affine}
@@ -404,9 +422,23 @@ Both expansions are affine in the lifted state, and they differ only in the poin
   \qquad
   c(t) = h(\ui{z}{LP}) - H(\ui{z}{LP})\,\ui{z}{LP},
 \end{equation}
-where $\ui{z}{LP}$ is the linearization point, equal to $\bar{z}(t-T_\text{s})$ in~\eqref{eq:linearization:target} and to $\hat{z}(t)$ in~\eqref{eq:linearization:state}, and $c(t) \in \mathbb{R}^{n_y}$ is the linearization offset. The Jacobian $H(\ui{z}{LP})$ and the offset $c(t)$ are evaluated once per sampling instant and are therefore constant over the whole prediction horizon of dynamic optimization, while the lifted state $z_k$ is the only quantity that varies along it. The output equation thus keeps the structure of the LTI model of Sec.~\ref{sec:easy-mpc}, with the constant output matrix $C$ replaced by the Jacobian at the linearization point and with the offset $c(t)$ added, so that every optimization problem in which~\eqref{eq:linearization:affine} is substituted remains a quadratic program.
+where $\ui{z}{LP}$ is the linearization point, equal to $\bar{z}(t-T_\text{s})$ in~\eqref{eq:linearization:target} and to $\hat{z}(t)$ in~\eqref{eq:linearization:state}, and $c(t) \in \mathbb{R}^{n_y}$ is the linearization offset. The Jacobian $H(\ui{z}{LP})$ and the offset $c(t)$ are evaluated once per sampling instant and are therefore constant over the whole prediction horizon of dynamic optimization, while the lifted state $z_k$ changes with $k$.
+This affine output approximation in~\eqref{eq:linearization:affine} preserves the quadratic-program structure of the resulting target and dynamic optimization problems are presented below.
+%% The output equation keeps the structure of the LTI model of Sec.~\ref{sec:easy-mpc}, with the constant output matrix $C$ replaced by the Jacobian at the linearization point and with the offset $c(t)$ added, so that every optimization problem in which~\eqref{eq:linearization:affine} is substituted remains a quadratic program.
 
-The affine form is accurate only in a neighborhood of $\ui{z}{LP}$, and each of the two candidate points of~\eqref{eq:linearization} favors one of the two optimization problems. The target optimization evaluates the output equation at the steady-state lifted state $\bar{z}$, which the target $\bar{z}(t-T_\text{s})$ of the previous sampling instant approximates closely, whereas the dynamic optimization evaluates it along a predicted trajectory that starts at the current estimate $\hat{z}(t)$, so that this second point favors the early part of the prediction horizon. The two problems nevertheless have to share a single linearization point, because the objective function of the dynamic optimization tracks the target delivered by the target optimization, and a target computed under one approximation of the output mapping would not be consistent with predictions made under another. Once the plant settles at the requested operating point, the estimate converges to the target and both candidate points coincide with it, so that the two choices are equivalent in the steady state and differ only during the transients. For this reason, both of them are implemented and compared in this work, in the two closed loops summarized in Algorithm~\ref{alg:closed-loop} and Algorithm~\ref{alg:closed-loop-state}, and their behavior is examined in Sec.~\ref{sec:Results} and Sec.~\ref{sec:discussion}.
+%%The affine form is accurate only in a neighborhood of $\ui{z}{LP}$, and each of the two candidate points of~\eqref{eq:linearization} favors one of the two optimization problems.
+%The affine approximation is generally more accurate near the linearization point. The previous target may therefore be suitable for target optimization, while the current state estimate may better approximate the output near the start of the prediction horizon.
+%The target optimization evaluates the output equation at the steady-state lifted state $\bar{z}$, which the target $\bar{z}(t-T_\text{s})$ of the previous sampling instant approximates closely, whereas the dynamic optimization evaluates it along a predicted trajectory that starts at the current estimate $\hat{z}(t)$, so that this second point favors the early part of the prediction horizon. The two problems nevertheless have to share a single linearization point, because the objective function of the dynamic optimization tracks the target delivered by the target optimization, and a target computed under one approximation of the output mapping would not be consistent with predictions made under another. Once the plant settles at the requested operating point, the estimate converges to the target and both candidate points coincide with it, so that the two choices are equivalent in the steady state and differ only during the transients. For this reason, both of them are implemented and compared in this work, in the two closed loops summarized in Algorithm~\ref{alg:closed-loop} and Algorithm~\ref{alg:closed-loop-state}, and their behavior is examined in Sec.~\ref{sec:Results} and Sec.~\ref{sec:discussion}.
+
+The affine approximation is most useful near the linearization point.
+We compare two choices: (i) the previous steady-state target  Algorithms~\ref{alg:closed-loop} and (ii) the current state estimate Algorithm~\ref{alg:closed-loop-state}. The first may better represent the output near the target,
+while the second may better represent it near the start of the prediction
+horizon.
+
+In each controller variant, the target and dynamic optimization use the
+same linearization point to keep their output predictions consistent.
+The two choices coincide when the state estimate reaches a constant target.
+
 
 \subsection{Target optimization}
 
@@ -485,6 +517,8 @@ The closed-loop structure follows the one shown in Fig.~\ref{fig:close_loop}, wi
     \ENDLOOP
   \end{algorithmic}
 \end{algorithm}
+\MHcom{For both algorithms, add: ``Compute and apply the initial control input at $t=0$; the observer loop starts at $t=T_\text{s}$.' In Algorithm~\ref{alg:closed-loop}, store the initial target as $\bar{z}(0)$.}
+
 In Algorithm~\ref{alg:closed-loop}, the encoder $g$ provides the initial lifted-state estimate from the first measurement, and the disturbance estimate is initialized at zero. Because the linearization point is the target of the previous sampling instant, the output mapping is linearized before the observer is run, and the same Jacobian is then used by the observer, by the target optimizer, and by the MPC problem. Algorithm~\ref{alg:closed-loop-state} summarizes the loop for the linearization at the current state estimate.
 
 \begin{algorithm}[H]
@@ -503,6 +537,8 @@ In Algorithm~\ref{alg:closed-loop}, the encoder $g$ provides the initial lifted-
     \ENDLOOP
   \end{algorithmic}
 \end{algorithm}
+\MHcom{In both observer steps, specify that the Jacobian and offset are evaluated at the same point: the previous target in Algorithm~\ref{alg:closed-loop}, and the previous state estimate in Algorithm~\ref{alg:closed-loop-state}.}
+
 
 The two algorithms differ in the linearization point and, as a consequence, in the position of the linearization step within the sampling period. In Algorithm~\ref{alg:closed-loop}, a single Jacobian is evaluated at the target of the previous sampling instant and is shared by the observer, by the target optimizer, and by the MPC problem. In Algorithm~\ref{alg:closed-loop-state}, the target optimizer and the MPC problem use the Jacobian at the current state estimate, which becomes available only after the measurement update. The observer itself cannot use this Jacobian, since it is the quantity that the update produces, and its measurement equation is therefore linearized at the estimate of the previous sampling instant.
 
@@ -526,7 +562,7 @@ lifted Koopman state, resulting in
 where $\tilde{z}(t) \in \mathbb{R}^{n_z + n_d}$ is the augmented state stacking the lifted Koopman state
 and the output disturbance, and $\tilde{A} \in \mathbb{R}^{(n_z+n_d)\times(n_z+n_d)}$ and $\tilde{B} \in \mathbb{R}^{(n_z+n_d)\times n_u}$ are the augmented system matrices.
 
-Because the output mapping is nonlinear, the measurement equation is re-linearized at each
+Because the output mapping is nonlinear, the measurement equation is linearized at each
 sampling instant around the linearization point $\ui{z}{LP}$ selected by Algorithm~\ref{alg:closed-loop} or Algorithm~\ref{alg:closed-loop-state}, which gives
 \begin{equation}
   \label{eq:tvkf:meas}
@@ -564,9 +600,9 @@ $Q \succeq 0$ is the process noise covariance matrix. The superscript minus sign
 \end{subequations}
 where $S(t) \in \mathbb{R}^{n_y \times n_y}$ is the innovation covariance, $K(t) \in \mathbb{R}^{(n_z+n_d)\times n_y}$ is the Kalman gain, $\hat{\tilde{z}}(t)$ is the posterior augmented-state estimate whose upper $n_z$ entries give $\hat{z}(t)$ and lower $n_d$ entries give $\hat{d}(t)$, $P(t)$ is the posterior error covariance, and $R \succ 0$ is the measurement noise covariance matrix.
 
-\subsection{Block-diagonal deep Koopman transformation}
+\begin{remark}[Numerical conditioning]
 \label{sec:blockdiag}
-In this work, we encountered suboptimal or infeasible solutions of the Koopman MPC problem when it was solved with the Gurobi solver. To improve the behavior of the optimization, we propose to bring the matrix \(A\) into a block-diagonal structure. The transformation is applied after the Koopman operator has been identified, and it amounts to finding a transformation matrix \(V\) such that
+In this work, we encountered suboptimal or infeasible solutions of the Koopman MPC problem when it was solved with the Gurobi solver. To improve the numerical behavior of the optimization, we transform the matrix \(A\) into a block-diagonal structure. This invertible change of coordinates preserves the model's input--output behavior in exact arithmetic. The transformation is applied after the Koopman operator has been identified, and it amounts to finding a transformation matrix \(V\) such that
 \begin{equation}
   \label{eq:bd:A}
   \uis{A}{bd} = V^{-1} A V,
@@ -583,6 +619,8 @@ The Jacobian of the output mapping is transformed in the same way, resulting in
 \end{equation}
 For a fair comparison, this transformation is applied to every model identified in this work, not only to the Koopman models. %The effects of the transformation are discussed in Sec.~\ref{sec:Results}.
 
+\end{remark}
+
 \section{Identification}
 \label{sec:ident}
 
@@ -590,6 +628,7 @@ For a fair comparison, this transformation is applied to every model identified 
 In this section, we introduce the benchmark process, the data collected from it, and the three prediction models whose closed-loop performance is compared in Sec.~\ref{sec:Results}.
 
 \subsection{Reactor--reactor--separator process}
+\MHcom{A process schematic would help here. Show the two reactors, separator, fresh feeds $F_{10}$ and $F_{20}$, recycle $F_r$, and product outlet. Mark the heat inputs $Q_1,Q_2,Q_3$, measured outputs $T_1,T_2,T_3,x_{\mathrm{B}3}$, and the temperature and composition disturbances on the fresh feed.}
 
 The considered plant consists of two continuous stirred tank reactors in series followed by a flash separator, with a recycle stream from the separator back to the first reactor. The plant structure follows~\cite{liu2009distributed}, and the kinetic, thermodynamic, and geometric parameters are those reported by~\cite{li2019dynamic}. Two consecutive first-order reactions $\text{A} \rightarrow \text{B} \rightarrow \text{C}$ take place in both reactors, where B is the desired product and C an undesired by-product. The control of the plant is therefore a selectivity problem, since additional heat increases the conversion of the reactant A but also the loss of the product B into C.
 
@@ -610,7 +649,7 @@ The plant has nine states, namely the mass fractions of A and B and the temperat
   \end{tabular}
 \end{table}
 
-Two mechanisms make the plant nonlinear. The first one is the Arrhenius dependence of both reaction rates on the vessel temperatures, and the second one is the relative-volatility flash of the separator, which makes the composition of the recycle stream a nonlinear function of the composition in the separator and closes a nonlinear loop back to the first reactor. As a consequence, the bottoms quality is not monotone in the supplied heat: the yield of B reaches a peak and then decreases again as more of the product is converted into C. A model identified around a single operating point can therefore reproduce only one branch of this behavior, which is the reason for choosing this plant as the benchmark. The plant equations are integrated in Python with the explicit Runge--Kutta solver of SciPy, and the sampling period used for identification and for control is $\Ts = 1\,\text{s}$.
+Two mechanisms make the plant nonlinear. The first one is the Arrhenius dependence of both reaction rates on the vessel temperatures, and the second one is the relative-volatility flash of the separator, which makes the composition of the recycle stream a nonlinear function of the composition in the separator and closes a nonlinear loop back to the first reactor. As a consequence, the bottoms quality is not monotone in the supplied heat: the yield of B reaches a peak and then decreases again as more of the product is converted into C. A model identified from data near a single operating point may not capture this behavior over the full operating range, which motivates the choice of this plant as the benchmark. The plant equations are integrated in Python with the explicit Runge--Kutta solver of SciPy, and the sampling period used for identification and for control is $\Ts = 1\,\text{s}$.
 
 \subsection{Identification data}
 
@@ -663,7 +702,7 @@ The hyperparameters of each Koopman model are selected by a separate search in O
 
 \subsection{Open-loop accuracy on the test data}
 
-To compare the models on the data that none of them has seen, each model is initialized from the first sample of the test split and then run in open loop over the whole test window, driven only by the recorded inputs and without any state correction. The prediction errors are evaluated against the noise-free outputs of the plant, which are available because the plant is simulated, so that the reported numbers reflect the model error alone and are not inflated by the measurement noise. Fig.~\ref{fig:ident-test} shows the first four input steps of this window and Table~\ref{tab:ident-accuracy} summarizes the accuracy over the whole window.
+To compare the models on the data that none of them has seen, each model is initialized from the first sample of the test split and then run in open loop over the whole test window, driven only by the recorded inputs and without any state correction. \MHcom{How is the six-dimensional N4SID state initialized for the open-loop test? Please clarify how its initial state is obtained from the available input--output measurements.} The prediction errors are evaluated against the noise-free outputs of the plant, which are available because the plant is simulated, so that the reported numbers reflect the model error alone and are not inflated by the measurement noise. Fig.~\ref{fig:ident-test} shows the first four input steps of this window and Table~\ref{tab:ident-accuracy} summarizes the accuracy over the whole window.
 
 \begin{figure}[htbp]
   \centering
@@ -694,13 +733,13 @@ The Koopman model with the nonlinear decoder is significantly more accurate than
 \section{Control setup}
 \label{sec:control-setup}
 
-In this section, we describe the closed-loop scenario on which the models of Sec.~\ref{sec:ident} are compared, together with {\renewcommand{\gensource}{claude-opus-5.5}\textgenerated{\genopen{} the tuning and the observers of the compared controllers\genclose}}. The scenario, the weights, the constrainxts, and the disturbance sequence are identical in all runs reported in Sec.~\ref{sec:Results}, so that the differences between the controllers are attributable to the prediction model and to the way the output mapping enters the control problem, and not to the way the loop was set up.
+In this section, we describe the closed-loop scenario on which the models of Sec.~\ref{sec:ident} are compared, together with {\renewcommand{\gensource}{claude-opus-5.5}\textgenerated{\genopen{} the tuning and the observers of the compared controllers\genclose}}. The scenario, the weights, the constraints, and the disturbance sequence are identical in all runs reported in Sec.~\ref{sec:Results}, so that the differences between the controllers are attributable to the prediction model and to the way the output mapping enters the control problem, and not to the way the loop was set up.
 
-All four measured outputs $T_1$, $T_2$, $T_3$, and $x_{\text{B}3}$ are controlled, and the four manipulated variables of Table~\ref{tab:cstr-sep-inputs} are available to the controller, so the plant is square and the output specifications determine the steady-state target. The sampling period is the one used for identification, $\Ts = 1\,\text{s}$, and the prediction horizon is $N = 60$ samples. The input constraints~\eqref{eq:cs:mpc:u} are the identification box of Table~\ref{tab:cstr-sep-inputs}. The output constraints~\eqref{eq:cs:mpc:ycon} are an operating window rather than equipment limits, namely $310\,\text{K} \leq T_i \leq 380\,\text{K}$ for the three vessel temperatures and $0.35 \leq x_{\text{B}3} \leq 0.85$ for the bottoms quality\todo{actually neccessary? not hitting, also make table not in text?}. All signals, weights, and bounds are expressed in the standardized coordinates of Sec.~\ref{sec:ident}, so that the three temperatures and the mass fraction contribute to the objective function on a comparable scale.
+All four measured outputs $T_1$, $T_2$, $T_3$, and $x_{\text{B}3}$ are controlled using the four manipulated variables listed in Table~\ref{tab:cstr-sep-inputs}. The sampling period is the one used for identification, $\Ts = 1\,\text{s}$, and the prediction horizon is $N = 60$ samples. The input constraints~\eqref{eq:cs:mpc:u} are the identification box of Table~\ref{tab:cstr-sep-inputs}. The output constraints~\eqref{eq:cs:mpc:ycon} are an operating window rather than equipment limits, namely $310\,\text{K} \leq T_i \leq 380\,\text{K}$ for the three vessel temperatures and $0.35 \leq x_{\text{B}3} \leq 0.85$ for the bottoms quality\todo{actually neccessary? not hitting, also make table not in text?}. All signals, weights, and bounds are expressed in the standardized coordinates of Sec.~\ref{sec:ident}, so that the three temperatures and the mass fraction contribute to the objective function on a comparable scale.
 
 \subsection{Simulation scenario and disturbances}
 
-The scenario is a grade campaign on the bottoms quality, combined with two unmeasured feed disturbances, and its schedule is listed in Table~\ref{tab:campaign}. The plant starts at the nominal steady state of~\cite{li2019dynamic}. The campaign then switches to a premium grade with a higher bottoms quality and later returns to the nominal grade. Both grades are steady states of the plant reachable inside the identification box, and the setpoints of the three temperatures are the corresponding steady-state values, so the controller has to move the whole operating point and not the quality alone. 
+The scenario is a grade campaign on the bottoms quality, combined with two unmeasured feed disturbances, and its schedule is listed in Table~\ref{tab:campaign}. \MHcom{Consider replacing ``campaign' with ``grade-change scenario' for the nominal--premium--nominal sequence, and with ``simulation'for to the full run.} The plant starts at the nominal steady state of~\cite{li2019dynamic}. The campaign then switches to a premium grade with a higher bottoms quality and later returns to the nominal grade. Both grades are steady states of the plant reachable inside the identification box, and the setpoints of the three temperatures are the corresponding steady-state values, so the controller has to move the whole operating point and not the quality alone. 
 %Since the yield of B is not monotone in the supplied heat, the premium grade is reached with less heat and a larger fresh feed, and the temperatures fall by approximately $6\,\text{K}$ instead of rising, which is the direction in which a model identified around a single operating point is most likely to fail. 
 While the premium grade is held, the fresh feed first becomes colder, which represents a drift of the feed preheater, and then leaner in the reactant A, which represents a switch of the feed tank, and both disturbances persist until the end of the simulation.
 
@@ -714,7 +753,7 @@ While the premium grade is held, the fresh feed first becomes colder, which repr
     \toprule
     & & \multicolumn{4}{c}{Setpoint} & \multicolumn{2}{c}{Fresh feed} \\
     \cmidrule(lr){3-6} \cmidrule(lr){7-8}
-    $t$ & Event & $T_1$ & $T_2$ & $T_3$ & $x_{\text{B}3}$ & Temperature & Fraction of A \\
+    $t$ & Event & $T_1$ & $T_2$ & $T_3$ & $x_{\text{B}3}$ & Temperature & Mass fraction A \\
     {[s]} & & [K] & [K] & [K] & [--] & [K] & [--] \\
     \midrule
     $0$ & Nominal grade & $336.7$ & $344.1$ & $346.2$ & $0.637$ & $313$ & $1.00$ \\
@@ -729,7 +768,7 @@ While the premium grade is held, the fresh feed first becomes colder, which repr
 Both disturbances act on the plant only, and the encoder, the observer, the target optimizer, and the MPC problem are left unchanged, so that the four controllers built on an identified model can reject them only through the output disturbance estimate $\hat{d}(t)$. Their magnitudes are deliberately modest, so that both grades remain reachable inside the identification box after the disturbances. The measurements are noise-free in all closed-loop runs.
 
 
-\subsection{Tuning}
+\subsection{MPC setup and tuning}
 
 The target optimization~\eqref{eq:cs:target} uses $\ui{Q}{y}^\text{t} = \diag([1,\, 1,\, 1,\, 20])$, so that the steady-state target is the reachable operating point closest to the requested grade, with the bottoms quality weighted an order of magnitude above the temperatures. The MPC problem~\eqref{eq:cs:mpc} is tuned in the original setup by
 \begin{equation}
@@ -740,14 +779,14 @@ The target optimization~\eqref{eq:cs:target} uses $\ui{Q}{y}^\text{t} = \diag([1
     \ui{Q}{u} = \diag([0.2,\, 0.2,\, 0.2,\, 0.5]),
   \end{gathered}
 \end{equation}
-where the entries of $\ui{Q}{y}$ follow the order $T_1$, $T_2$, $T_3$, $x_{\text{B}3}$ of the outputs and the entries of $Q_{\Delta\text{u}}$ and $\ui{Q}{u}$ the order $Q_1$, $Q_2$, $Q_3$, $F_{10}$ of the inputs. The bottoms quality again carries the largest output weight, because it is the variable that the campaign has to meet, while the temperatures are regulated but act mainly as operating limits. The input target towards which $\ui{Q}{u}$ pulls is the nominal utility and throughput setting of Table~\ref{tab:cstr-sep-inputs}, held constant over the whole campaign, so that this term expresses the economic preference of the plant rather than a tracking requirement.
+where the entries of $\ui{Q}{y}$ follow the order $T_1$, $T_2$, $T_3$, $x_{\text{B}3}$ of the outputs and the entries of $Q_{\Delta\text{u}}$ and $\ui{Q}{u}$ the order $Q_1$, $Q_2$, $Q_3$, $F_{10}$ of the inputs. The bottoms quality again carries the largest output weight, because it is the variable that the campaign has to meet, while the temperatures are regulated but act mainly as operating limits. The matrix $\ui{Q}{u}$ penalizes deviations from the steady-state input target $\bar{u}(t)$ computed by the target optimization at each sampling instant.
 
-\subsection{Observers}
+\subsection{Observer setup and tuning}
 
 Each controller is paired with the observer that its formulation requires. The two controllers built on an LTI model, namely the one using the subspace model and the one using the Koopman model with the linear decoder, use a stationary Kalman filter on the augmented system~\eqref{eq:of:ss}, while the proposed controllers use the time-varying filter of Sec.~\ref{sec:tvkf}. The number of estimated disturbances equals the number of measurements, $n_d = n_y = 4$, with $B_d = 0$ and $C_d = I$, so that the disturbance is purely additive on the outputs and the rank condition~\eqref{eq:of:rank} is satisfied. The covariances in the standardized coordinates are $P(0) = I$, $R = 0.3\,I$, and $Q = \diag([0.1\,I,\, 0.1\,I])$, with the two blocks acting on the lifted state and on the disturbance, respectively.
 
 % The benchmark is a nonlinear MPC that uses the plant equations themselves as the prediction model. It is paired with an extended Kalman filter and with a nonlinear steady-state target selector built on the same equations, both discretized by a fourth-order Runge--Kutta map with ten substeps per sampling period, so that the observer of the benchmark is not biased with respect to the plant stepper. Furthermore, the benchmark is informed of the new feed conditions at the instant at which each upset is applied, so that it suffers neither from process-model mismatch nor from a lag in the estimation of the disturbance. It uses the same horizon, the same weights, the same constraints, and the same references as every other controller. Its closed-loop performance is therefore the practical bound of this comparison, and we use it as the normalization of the results rather than as a competitor.
-\subsection{Evaluation}
+\subsection{Performance criteria}
 
 To evaluate the closed-loop performance, we accumulate over the whole simulation the same quantities that the MPC problem penalizes, which gives
 \begin{subequations}
@@ -764,12 +803,12 @@ where $\ui{J}{y}$ is the closed-loop output cost, $\|v\|_Q^2 = v^\intercal Q v$,
 
 The target optimization~\eqref{eq:cs:target} and the MPC problem~\eqref{eq:cs:mpc} are quadratic programs, formulated in CVXPY and solved with Gurobi~\cite{gurobi}. The decoder $h(\ui{z}{LP})$ and its Jacobian $H(\ui{z}{LP})$ are evaluated in PyTorch~\cite{paszke2019pytorch} at every sampling instant. 
 %The nonlinear benchmark and its target selector are formulated in CasADi through the do-mpc toolbox and solved with IPOPT using the MUMPS linear solver, and the plant itself is integrated by the explicit Runge--Kutta solver of SciPy. 
-All closed-loop runs were carried out on a Mac mini with an Apple M4 Pro processor. \todo{add bibliography entries for CVXPY}
+All closed-loop runs were carried out on a Mac mini with an Apple M4 Pro processor. \MHcom{ add: For all controllers, the total computation time per control step remained below the sampling period of $1\,\mathrm{s}$.} \todo{add bibliography entries for CVXPY}
 
 \section{Closed-loop results}
 \label{sec:Results}
 
-In this section, we report the closed-loop results of the simulation scenario of Sec.~\ref{sec:control-setup}. Four controllers are compared, namely the offset-free MPC of Sec.~\ref{sec:easy-mpc} using the N4SID model, the same formulation using the Koopman model with the linear decoder, and the proposed formulation of Sec.~\ref{sec:method} in its two variants, linearized at the target of the previous sampling instant as in Algorithm~\ref{alg:closed-loop} and at the current state estimate as in Algorithm~\ref{alg:closed-loop-state}. The N4SID controller is the reference to which the closed-loop objective is normalized, as a representation of the industrial benchmark. Fig.~\ref{fig:cl-trajectories} and Fig.~\ref{fig:cl-inputs} show the controlled outputs and the manipulated variables in the original setup~\eqref{eq:cl:weights}, Table~\ref{tab:cl-original} lists the closed-loop objective~\eqref{eq:cl:obj} and its three parts in the same setup. The interpretation of these results is given in Sec.~\ref{sec:discussion}.
+In this section, we report the closed-loop results of the simulation scenario of Sec.~\ref{sec:control-setup}. We compare four controllers: standard offset-free MPC with either the N4SID or linear-decoder Koopman model, and the proposed MPC linearized at either the previous target (Algorithm~\ref{alg:closed-loop}) or the current state estimate (Algorithm~\ref{alg:closed-loop-state}). The N4SID controller is the reference to which the closed-loop objective is normalized, as a representation of the industrial benchmark. Fig.~\ref{fig:cl-trajectories} and Fig.~\ref{fig:cl-inputs} show the controlled outputs and the manipulated variables in the original setup~\eqref{eq:cl:weights}, Table~\ref{tab:cl-original} lists the closed-loop objective~\eqref{eq:cl:obj} and its three parts in the same setup. The interpretation of these results is given in Sec.~\ref{sec:discussion}.
 
 
 % \subsection{The effect of block-diagonal transformation}
@@ -974,6 +1013,7 @@ Table~\ref{tab:cl-original} lists the closed-loop objective in the original setu
   \label{fig:cl-cost-bars}
 \end{figure}
 
+\MHcom{I suggest replacing the wording about dividing and multiplying by five with ``the output tracking weight reduced to one fifth of its original value' and ``the output tracking weight increased fivefold'. State that only the output tracking weight is changed, while the input weights remain unchanged.}
 To assess the sensitivity of these results to the tuning, the campaign was repeated with the output weight divided by five, $\ui{Q}{y} = \diag([0.4,\, 0.4,\, 0.4,\, 3])$, and multiplied by five, $\ui{Q}{y} = \diag([10,\, 10,\, 10,\, 75])$, with the remaining weights of~\eqref{eq:cl:weights} unchanged and the objective accumulated with the weights of each tuning. Fig.~\ref{fig:cl-cost-bars} shows the total objective of the two proposed variants relative to the linear-decoder controller at the same tuning. With $\ui{Q}{y}$ divided by five, the variants linearized at the previous target and at the current state estimate reach $94.5\%$ and $94.3\%$, respectively. In the original setup they reach $88.7\%$ and $89.2\%$, and with $\ui{Q}{y}$ multiplied by five they reach $83.2\%$ and $85.9\%$. The relative objective of both variants thus decreases as the output weight increases. This is expected, as the improvement of proposed method lies in the output map, so when the outputs are more penalized, it has a greater improvement compared to lower penalization of outputs.
 
 
@@ -1144,11 +1184,11 @@ To assess the sensitivity of these results to the tuning, the campaign was repea
 \section{Discussion}
 \label{sec:discussion}
 
-In this section, we interpret the identification results of Sec.~\ref{sec:ident} together with the closed-loop results of Sec.~\ref{sec:Results}. The identification shows that the Koopman model with the nonlinear decoder, which is the model used by the proposed formulation, is the most accurate of the three models in Table~\ref{tab:ident-accuracy}. Restricting its output mapping to a matrix increases the summed standardized MAE from $0.21$ to $1.21$, so that the nonlinear decoder reduces the open-loop prediction error by approximately $83\%$ with respect to the linear one. Moreover, the Koopman model with the linear decoder is even less accurate in open loop than the N4SID model, because the restricted decoder leaves the input--output map of an LTI system, for which subspace identification is the better-tuned tool. On the other hand, the right hyperparameters of the neural networks are harder to find than those of the subspace model. We select them by an automatic hyperparameter search, which is time-consuming. Nevertheless, the identification is carried out in the offline phase, and the benefits that the nonlinear decoder brings to the control loop are worth this effort. Note that the MAE serves only as the identification criterion, and the behavior of the models in the closed loop can, and in general will, differ from their ranking in open loop. This is the case of the Koopman model with the linear decoder, which has a higher open-loop MAE than the N4SID model in Table~\ref{tab:ident-accuracy} but attains a lower closed-loop objective in Table~\ref{tab:cl-original}.
+In this section, we discuss the open-loop results of Sec.~\ref{sec:ident} together with the closed-loop results of Sec.~\ref{sec:Results}. The identification shows that the Koopman model with the nonlinear decoder, which is the model used by the proposed formulation, is the most accurate of the three models in Table~\ref{tab:ident-accuracy}. Restricting its output mapping to a matrix increases the summed standardized MAE from $0.21$ to $1.21$, so that the nonlinear decoder reduces the open-loop prediction error by approximately $83\%$ with respect to the linear one. Moreover, the Koopman model with the linear decoder is even less accurate in open loop than the N4SID model, because the restricted decoder leaves the input--output map of an LTI system, for which subspace identification is the better-tuned tool. Moreover, suitable hyperparameters of the neural networks are harder to find than those of the subspace model. We select them by an automatic hyperparameter search, which is time-consuming. Nevertheless, the identification is carried out in the offline phase, and the benefits that the nonlinear decoder brings to the control loop are worth this effort. As observed, the values of MAE serve only as the identification criterion, and the behavior of the models in the closed loop can, and in general will, differ from their ranking in open loop. This is the case of the Koopman model with the linear decoder, which has a higher open-loop MAE than the N4SID model in Table~\ref{tab:ident-accuracy} but has a lower closed-loop objective in Table~\ref{tab:cl-original}.
 
-As can be seen in Table~\ref{tab:cl-original}, all three Koopman controllers attain a lower closed-loop objective $J$ than the MPC using the N4SID model, which represents the industrial benchmark. Furthermore, the proposed formulation also outperforms the Koopman controller with the linear decoder, which represents the state-of-the-art Koopman MPC. Measured relative to the objective of this controller, and not to the N4SID objective of the last column of Table~\ref{tab:cl-original}, the proposed formulation lowers $J$ by $11.3\%$ and $10.8\%$ when linearized at the previous target and at the current state estimate, respectively. Since the objective accumulates the deviation from the requested grade together with the effort spent on the inputs, a reduction of this size is not merely incremental but significant for the operation of the whole process.
+As can be seen in Table~\ref{tab:cl-original}, all three Koopman controllers achieve lower closed-loop objective $J$ than the MPC using the N4SID model, which represents the industrial benchmark. Furthermore, the proposed formulation also outperforms the Koopman controller with the linear decoder, which represents the state-of-the-art Koopman MPC. Measured relative to the objective of this controller, and not to the N4SID objective of the last column of Table~\ref{tab:cl-original}, the proposed formulation lowers $J$ by $11.3\%$ and $10.8\%$ when linearized at the previous target and at the current state estimate, respectively. Since the objective accumulates the deviation from the requested grade together with the effort spent on the inputs, a reduction of this size is not merely incremental but significant for the operation of the whole process.
 
-As can be seen in Fig.~\ref{fig:cl-trajectories}, the two variants of the proposed formulation do not differ much. From our perspective, the linearization at the current state estimate is more intuitive than the linearization at the target of the previous sampling instant. However, which of the two points is better suited depends on the specific plant, on the requirements of the followed references, and on how far apart the setpoints lie and how nonlinear the dynamics between them is. We present both variants, since they reach a similar performance, and overall they are almost equal near the target. The choice of the linearization point therefore remains an open question, and its assessment on further benchmark processes, with different degrees of nonlinearity and different distances between the setpoints, would clarify which variant is better suited for a given application.
+As can be seen in Fig.~\ref{fig:cl-trajectories}, the two variants of the proposed formulation do not differ significantly in terms of their performance. Linearization at the current state estimate gives a local approximation near the start of the prediction horizon. However, which of the two points is better suited depends on the specific plant, on the requirements of the followed references, and on how far apart the setpoints lie and how nonlinear the dynamics between them is. We present both variants, since they reach a similar performance, and overall they are almost equal near the target. The choice of the linearization point therefore remains an open question, and its assessment on further benchmark processes, with different degrees of nonlinearity and different distances between the setpoints, would clarify which variant is better suited for a given application.
 
 The proposed formulation does not improve the rejection of the feed disturbances. After the colder feed, both proposed variants show the largest temperature deviation of the four controllers, and after the leaner feed the controller with the linear decoder shows the smallest one. Both disturbances act on the plant only and enter the control problem solely through $\hat{d}(t)$, and the two proposed variants respond to them almost identically, which indicates that the linearization point has little influence on the rejection of a disturbance at a fixed operating point. The advantage of the proposed formulation is therefore concentrated in the transitions between operating points, where the nonlinearity of the output mapping matters most.
 
