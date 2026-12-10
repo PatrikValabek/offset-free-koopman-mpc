@@ -160,7 +160,7 @@
 %%            country={}}
 %% \fntext[label3]{}
 
-\title{The Beggining of Control Revolution: Ofset-free Koopman MPC} %% Article title
+\title{Better Implementation of Ofset-free Koopman MPC} %% Article title
 
 %% use optional labels to link authors explicitly to addresses:
 %% \author[label1,label2]{}
@@ -178,14 +178,24 @@
 %%             state={},
 %%             country={}}
 
-\author{Patrik Valábek} %% Author name
+\author[stu]{Patrik Valábek}
+\author[ctu]{Martin Klaučo}
+\author[unipi]{Gabriele Pannocchia}
+\author[stu]{Michaela Horváthová}
 
-%% Author affiliation
-\affiliation{organization={STU},%Department and Organization
-            addressline={Redlinskeho 9}, 
+%% Author affiliations
+\affiliation[stu]{organization={Slovak University of Technology in Bratislava, Institute of Information Engineering, Automation, and Mathematics},
+            addressline={Radlinského 9}, 
             city={Bratislava},
             country={Slovakia}}
-
+\affiliation[unipi]{organization={University of Pisa, Department of Civil and Industrial Engineering},
+            addressline={Largo Lucio Lazzarino}, 
+            city={Pisa},
+            country={Italy}}            
+\affiliation[ctu]{organization={Czech Technical University, Department of Control Engineering},
+            addressline={Karlovo náměstí~13}, 
+            city={Prague},
+            country={Czechia}}
 %% Abstract
 \begin{abstract}
 %% Text of abstract
@@ -228,7 +238,7 @@
 \section{Preliminaries and notation}
 \label{sec:Preliminaries}
 
-In this section, we present the preliminary concepts used throughout this paper, namely the offset-free model predictive control (MPC) framework and the Koopman operator theory.
+This section presents the preliminary concepts used throughout this paper, namely the offset-free model predictive control (MPC) framework and the Koopman operator theory.
  
 \subsection{Offset-free MPC}
 In this subsection, we present the standard offset-free MPC framework introduced by~\cite{pannocchia2003disturbance}. The framework consists of three parts, namely a state observer, a target optimization, and a dynamic optimization. Together they introduce an integral action into the MPC, which mitigates the process-model mismatch and ensures offset-free control in the steady state. Without this compensation, the closed loop does not reach a reference other than the origin, because the predictions are made with a model that differs from the plant.

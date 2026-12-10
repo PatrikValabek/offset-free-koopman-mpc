@@ -145,7 +145,9 @@ def feasibility_check(verbose: bool = True) -> list[dict]:
         u_req, y_ss, _, resid = steady_state_inverse(y_target, u0, x_nom, dist)
         margin_lo = u_req - u_min_ns
         margin_hi = u_max_ns - u_req
-        feasible = bool(np.all(margin_lo >= -1e-6) and np.all(margin_hi >= -1e-6) and resid < 1e-2)
+        feasible = bool(
+            np.all(margin_lo >= -1e-6) and np.all(margin_hi >= -1e-6) and resid < 1e-2
+        )
         rows.append(
             {
                 "label": label,
@@ -162,8 +164,12 @@ def feasibility_check(verbose: bool = True) -> list[dict]:
         if verbose:
             print(f"[{label}]  disturbance={dist}")
             print(f"  u_required = {np.round(u_req, 3)}  ({u_names})")
-            print(f"  y_achieved = {np.round(y_ss, 4)}  (target {np.round(y_target, 4)})")
-            print(f"  margin to [min,max] = {np.round(np.minimum(margin_lo, margin_hi), 3)}")
+            print(
+                f"  y_achieved = {np.round(y_ss, 4)}  (target {np.round(y_target, 4)})"
+            )
+            print(
+                f"  margin to [min,max] = {np.round(np.minimum(margin_lo, margin_hi), 3)}"
+            )
             print(f"  feasible = {feasible}  (residual={resid:.4g})")
     if verbose:
         n_bad = sum(not r["feasible"] for r in rows)
@@ -236,7 +242,7 @@ Qu_te = np.diag([0.2, 0.2, 0.2, 0.5]) * 0
 
 Qy = np.diag([2.0, 2.0, 2.0, 15.0])
 Qu = np.diag([0.2, 0.2, 0.2, 0.5])
-Qdu = np.diag([0.5, 0.5, 0.5, 1.0])
+Qdu = np.diag([0.5, 0.5, 0.5, 1.0]) * 0
 
 ident = np.load((DATA_DIR / "cstr_separator_ident.npz").as_posix(), allow_pickle=True)
 noise_sigma = (

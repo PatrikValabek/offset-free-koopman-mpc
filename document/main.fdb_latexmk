@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex main"] 1791879610 "main.aux" "main.bbl" "main" 1791879611 0
-  "./bibfile.bib" 1791271314 60338 cc37816c5e66faac3e9131d65276d985 ""
+["bibtex main"] 1796886156 "main.aux" "main.bbl" "main" 1796886203 0
+  "./bibfile.bib" 1791436859 60338 cc37816c5e66faac3e9131d65276d985 ""
   "/usr/local/texlive/2023/texmf-dist/bibtex/bst/elsarticle/elsarticle-harv.bst" 1606256092 30002 8c0c5833f37bea3ec214cf315a72975d ""
-  "main.aux" 1791879611 23290 df1ee1b78017b3a8763c786225bf438b "pdflatex"
+  "main.aux" 1796886203 23346 9b0bcc8e10aa4f864c5b71555ade2bce "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1791879610 "/Users/patrik/Documents/Research/2025-2026/offset-free-koopman-mpc/document/main.tex" "main.pdf" "main" 1791879611 0
-  "/Users/patrik/Documents/Research/2025-2026/offset-free-koopman-mpc/document/main.tex" 1791879608 93069 c1aaad5f4f6d6bacce2bcd72ab471e69 ""
+["pdflatex"] 1796886202 "/Users/patrik/Documents/Research/2025-2026/offset-free-koopman-mpc/document/main.tex" "main.pdf" "main" 1796886203 0
+  "/Users/patrik/Documents/Research/2025-2026/offset-free-koopman-mpc/document/main.tex" 1796886202 93652 4b3a99a2f4f752e9cdfb9f67137a8200 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/tfm/jknappen/ec/tcrm1200.tfm" 1136768653 1536 74b7293ec3713bb7fdca8dd1bd1f469c ""
@@ -287,18 +287,18 @@
   "/usr/local/texlive/2023/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1695101518 4623355 b8cad38412faebe1ce5b780a45db67bd ""
   "/usr/local/texlive/2023/texmf-var/web2c/pdftex/pdflatex.fmt" 1695101503 7883454 557e60c9a507e5eb9adaf486a9c0de14 ""
   "/usr/local/texlive/2023/texmf.cnf" 1678822455 577 1b2b1af17af2508fb20dd85783af4050 ""
-  "figures/DK-linear-model.pdf" 1790773524 19679 3cf45bef63a6a50bc6e6b85c9e6d2f95 ""
-  "figures/DK-simulation.pdf" 1790773524 20544 092874ab003ee73e2fdf0b21e8157952 ""
-  "figures/cl_cost_bars.pdf" 1791461114 15489 c30831a54f1875c47860daba4995c7e6 ""
-  "figures/cl_inputs.pdf" 1791461114 35752 21a462d5cd7427dd4a3af1922e559a2e ""
-  "figures/cl_trajectories.pdf" 1791461114 37786 0079603b316e7f4d480245624b9f44b2 ""
-  "figures/close_loop.pdf" 1790773524 17017 bfbcca677b0b78bd601e846f05072e8d ""
-  "figures/ident_test_comparison.pdf" 1790852461 28291 3965ebfccfce313c16c27f871b568e0c ""
-  "main.aux" 1791879611 23290 df1ee1b78017b3a8763c786225bf438b "pdflatex"
-  "main.bbl" 1791879610 8654 c64eb493bdedadedbd52ac8e42c27bf8 "bibtex main"
-  "main.out" 1791879611 4190 057a36b50cb745a1afab7bf5f3e9e5da "pdflatex"
-  "main.spl" 1791879610 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "main.tex" 1791879608 93069 c1aaad5f4f6d6bacce2bcd72ab471e69 ""
+  "figures/DK-linear-model.pdf" 1782463763 19679 3cf45bef63a6a50bc6e6b85c9e6d2f95 ""
+  "figures/DK-simulation.pdf" 1782463777 20544 092874ab003ee73e2fdf0b21e8157952 ""
+  "figures/cl_cost_bars.pdf" 1791461009 15489 c30831a54f1875c47860daba4995c7e6 ""
+  "figures/cl_inputs.pdf" 1791440577 35752 21a462d5cd7427dd4a3af1922e559a2e ""
+  "figures/cl_trajectories.pdf" 1791440382 37786 0079603b316e7f4d480245624b9f44b2 ""
+  "figures/close_loop.pdf" 1780404637 17017 bfbcca677b0b78bd601e846f05072e8d ""
+  "figures/ident_test_comparison.pdf" 1790841735 28291 3965ebfccfce313c16c27f871b568e0c ""
+  "main.aux" 1796886203 23346 9b0bcc8e10aa4f864c5b71555ade2bce "pdflatex"
+  "main.bbl" 1796886156 8654 c64eb493bdedadedbd52ac8e42c27bf8 "bibtex main"
+  "main.out" 1796886203 4190 057a36b50cb745a1afab7bf5f3e9e5da "pdflatex"
+  "main.spl" 1796886202 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "main.tex" 1796886202 93652 4b3a99a2f4f752e9cdfb9f67137a8200 ""
   (generated)
   "main.aux"
   "main.log"
