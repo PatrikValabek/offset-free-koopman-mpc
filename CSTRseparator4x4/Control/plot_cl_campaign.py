@@ -365,7 +365,9 @@ def plot_cost_bars() -> Path:
     ax.set_xlabel(r"Output weight", fontsize=BODY_PT)
     ax.set_ylabel(r"$J/J_{\mathrm{linear}\,h}$", fontsize=BODY_PT)
     ax.set_xlim(-0.55, n_groups - 0.45)
-    ax.set_ylim(80, 100)
+    # Headroom above 100 so the linear-decoder bars, which equal 100, end
+    # visibly below the top spine. The last labeled tick stays at 100.
+    ax.set_ylim(80, 104)
     ax.yaxis.set_major_locator(MultipleLocator(5))
     ax.grid(axis="y", zorder=0)
     ax.set_axisbelow(True)

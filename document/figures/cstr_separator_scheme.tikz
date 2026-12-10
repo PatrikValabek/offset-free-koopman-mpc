@@ -1,0 +1,78 @@
+% Reactor--reactor--separator schematic. Sized for elsarticle preprint
+% (12 pt, textwidth 390 pt): coordinates are centimetres and are not scaled.
+\begin{tikzpicture}[
+    x=1cm, y=1cm,
+    line cap=round, line join=round,
+    >={Stealth[length=2.1mm, width=1.65mm]},
+    equip/.style={draw, line width=0.85pt, fill=white},
+    stream/.style={->, line width=0.65pt},
+    detail/.style={line width=0.5pt},
+    sym/.style={font=\small, fill=white, inner sep=1.6pt},
+    name/.style={font=\footnotesize, inner sep=1pt},
+    coil/.style={line width=0.6pt},
+  ]
+
+  % Geometry
+  \def\rbot{1.45} \def\rtop{3.72}
+  \def\sbot{1.18} \def\shld{3.88} \def\srad{0.95} \def\sry{0.50}
+  \def\pipe{2.52}
+  \def\bus{5.02}
+
+  % ---- vessels ----
+  \draw[equip] (2.15,\rbot) rectangle (4.40,\rtop);
+  \draw[equip] (5.55,\rbot) rectangle (7.80,\rtop);
+  \draw[equip] (9.00,\sbot) -- (9.00,\shld)
+    arc[start angle=180, end angle=0, x radius=\srad, y radius=\sry]
+    -- (10.90,\sbot) -- cycle;
+  \draw[detail] (9.07,3.12) -- (10.83,3.12);
+
+  % Agitators. Shaft stops above the temperature label.
+  \foreach \cx in {3.275, 6.675} {
+    \draw[detail] (\cx-0.15,\rtop) rectangle (\cx+0.15,\rtop+0.20);
+    \draw[detail] (\cx,\rtop) -- (\cx,2.28);
+    \draw[detail] (\cx-0.40,2.28) -- (\cx+0.40,2.28);
+    \draw[detail] (\cx-0.40,2.28) -- (\cx-0.40,2.50);
+    \draw[detail] (\cx+0.40,2.28) -- (\cx+0.40,2.50);
+  }
+  \node[sym] at (3.275,1.78) {$T_1$};
+  \node[sym] at (6.675,1.78) {$T_2$};
+  \node[sym] at (9.95,2.05) {$T_3$};
+  \node[name, anchor=south] at (3.48,4.02) {Reactor 1};
+  \node[name, anchor=south] at (6.42,4.02) {Reactor 2};
+  \node[name, fill=white] at (9.95,3.50) {Separator};
+
+  % ---- streams ----
+  \draw[stream] (0.05,\pipe) -- (2.15,\pipe);
+  \node[sym, anchor=north] at (1.10,\pipe-0.08) {$F_{10}$};
+  \node[sym, draw, dashed, line width=0.45pt, rounded corners=1.2pt,
+        inner sep=3.4pt, align=center, anchor=south] at (1.10,\pipe+0.28)
+        {$T_{10}$\\[1pt] $x_{\text{A}10}$};
+
+  \draw[stream] (4.40,\pipe) -- (5.55,\pipe);
+  \draw[stream] (7.80,\pipe) -- (9.00,\pipe);
+
+  \draw[stream] (7.35,4.62) -- (7.35,\rtop);
+  \node[sym, anchor=west] at (7.46,4.28) {$F_{20}$};
+
+  \draw[stream, rounded corners=2.2pt]
+    (9.95,\shld+\sry) -- (9.95,\bus) -- (2.55,\bus) -- (2.55,\rtop);
+  \node[sym, anchor=south] at (6.15,\bus+0.03) {$\ui{F}{r}$};
+
+  \draw[stream] (9.95,\sbot) -- (9.95,0.38);
+  \node[sym, anchor=west] at (10.08,0.72) {$x_{\text{B}3}$};
+
+  % ---- heat duties ----
+  \foreach \cx/\q in {3.275/Q_1, 6.675/Q_2} {
+    \draw[coil] (\cx-0.45,0.92) sin ++(0.15,0.10) cos ++(0.15,-0.10)
+      sin ++(0.15,0.10) cos ++(0.15,-0.10)
+      sin ++(0.15,0.10) cos ++(0.15,-0.10);
+    \draw[stream] (\cx,1.08) -- (\cx,\rbot);
+    \node[sym, anchor=north] at (\cx,0.74) {$\q$};
+  }
+  \draw[coil] (11.28,2.15) sin ++(0.15,0.10) cos ++(0.15,-0.10)
+    sin ++(0.15,0.10) cos ++(0.15,-0.10)
+    sin ++(0.15,0.10) cos ++(0.15,-0.10);
+  \draw[stream] (11.28,2.15) -- (10.90,2.15);
+  \node[sym, anchor=west] at (12.36,2.15) {$Q_3$};
+
+\end{tikzpicture}
