@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex main"] 1796891074 "main.aux" "main.bbl" "main" 1796891104 0
+["bibtex main"] 1796982163 "main.aux" "main.bbl" "main" 1796982164 0
   "./bibfile.bib" 1791436859 60338 cc37816c5e66faac3e9131d65276d985 ""
   "/usr/local/texlive/2023/texmf-dist/bibtex/bst/elsarticle/elsarticle-harv.bst" 1606256092 30002 8c0c5833f37bea3ec214cf315a72975d ""
-  "main.aux" 1796891104 25345 221ed7e2c36de1cab7603033355df1d3 "pdflatex"
+  "main.aux" 1796982164 25229 070d5a133e2ed9c16eef6bd89cd2f4a2 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1796891103 "/Users/patrik/Documents/Research/2025-2026/offset-free-koopman-mpc/document/main.tex" "main.pdf" "main" 1796891104 0
-  "/Users/patrik/Documents/Research/2025-2026/offset-free-koopman-mpc/document/main.tex" 1796891103 97502 1997d32334e2b93e9637a02cac53dcca ""
+["pdflatex"] 1796982163 "/Users/patrik/Documents/Research/2025-2026/offset-free-koopman-mpc/document/main.tex" "main.pdf" "main" 1796982164 0
+  "/Users/patrik/Documents/Research/2025-2026/offset-free-koopman-mpc/document/main.tex" 1796981776 100896 065f7a3c748b9c80958fa5ce72e167ce ""
   "/usr/local/texlive/2023/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/tfm/jknappen/ec/tcrm1200.tfm" 1136768653 1536 74b7293ec3713bb7fdca8dd1bd1f469c ""
@@ -298,11 +298,11 @@
   "figures/close_loop.pdf" 1780404637 17017 bfbcca677b0b78bd601e846f05072e8d ""
   "figures/cstr_separator_scheme.tikz" 1796889990 3050 2e4e65594c8eb37e2b262bd85e24a708 ""
   "figures/ident_test_comparison.pdf" 1790841735 28291 3965ebfccfce313c16c27f871b568e0c ""
-  "main.aux" 1796891104 25345 221ed7e2c36de1cab7603033355df1d3 "pdflatex"
-  "main.bbl" 1796891074 8654 c64eb493bdedadedbd52ac8e42c27bf8 "bibtex main"
-  "main.out" 1796891104 4262 f848e851653552120fb69e68d646deb5 "pdflatex"
-  "main.spl" 1796891103 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "main.tex" 1796891103 97502 1997d32334e2b93e9637a02cac53dcca ""
+  "main.aux" 1796982164 25229 070d5a133e2ed9c16eef6bd89cd2f4a2 "pdflatex"
+  "main.bbl" 1796982163 8654 c64eb493bdedadedbd52ac8e42c27bf8 "bibtex main"
+  "main.out" 1796982164 4262 f848e851653552120fb69e68d646deb5 "pdflatex"
+  "main.spl" 1796982163 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "main.tex" 1796981776 100896 065f7a3c748b9c80958fa5ce72e167ce ""
   (generated)
   "main.aux"
   "main.log"

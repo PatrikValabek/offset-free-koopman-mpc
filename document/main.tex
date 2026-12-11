@@ -180,10 +180,10 @@
 %%             country={}}
 
 \author[stu]{Patrik Valábek}
-\author[ctu]{Martin Klaučo}
-\author[unipi]{Gabriele Pannocchia}
 \author[stu]{Michaela Horváthová}
-
+\author[ctu]{Martin Klaučo}
+\author[unipi]{Marco Vaccari}
+\author[unipi]{Gabriele Pannocchia}
 %% Author affiliations
 \affiliation[stu]{organization={Slovak University of Technology in Bratislava, Institute of Information Engineering, Automation, and Mathematics},
             addressline={Radlinského 9}, 
@@ -505,26 +505,27 @@ If no output constraints are imposed, the predicted output \(y_k\) disappears fr
 \label{sec:method:cl}
 
 The closed-loop structure follows the one shown in Fig.~\ref{fig:close_loop}, with three modifications: (i) a linearization block is added, (ii) the observer is a time-varying Kalman filter, and (iii) the two optimization problems are replaced by~\eqref{eq:cs:target} and~\eqref{eq:cs:mpc}. The order in which the blocks are evaluated within one sampling period depends on the chosen linearization point. Algorithm~\ref{alg:closed-loop} summarizes the loop for the linearization at the previous target.
-\begin{algorithm}[H]
-  \caption{Closed-loop control with nonlinear output mapping and linearization at the previous target}
-  \label{alg:closed-loop}
-  \begin{algorithmic}[1]
-    \REQUIRE Koopman lifting function $g(\cdot)$, initial measurement $y(0)$
-    \STATE \textbf{Initialization:} $\hat{z}(0) \leftarrow g(y(0))$, $\hat{d}(0) \leftarrow 0$; solve~\eqref{eq:cs:target} with $\ui{z}{LP} = \hat{z}(0)$ and $\hat{d}(0)$ to obtain $\bar{z}(-T_\text{s})$
-    \LOOP
-      \STATE \textbf{Measurement:} Obtain $y(t)$ from the plant
-      \STATE \textbf{Linearization:} Set $\ui{z}{LP} \leftarrow \bar{z}(t-T_\text{s})$ and compute $H(\ui{z}{LP})$ and $h(\ui{z}{LP})$
-      \STATE \textbf{Observer:} Run the time-varying Kalman filter with $y(t)$, $u(t-T_\text{s})$ and $H(\ui{z}{LP})$ to obtain the estimates $\hat{z}(t)$ and $\hat{d}(t)$
-      \STATE \textbf{Target estimation:} Solve~\eqref{eq:cs:target} with $\hat{d}(t)$ to obtain $\bar{z}(t)$, $\bar{u}(t)$, $\bar{y}(t)$
-      \STATE \textbf{MPC:} Solve~\eqref{eq:cs:mpc} with $\hat{z}(t)$, $\hat{d}(t)$, $\bar{z}(t)$ to obtain the optimal first input $u_0^*$
-      \STATE \textbf{Apply input:} Apply $u(t) = u_0^*$ to the plant
-    \ENDLOOP
-  \end{algorithmic}
-\end{algorithm}
-\MHcom{For both algorithms, add: ``Compute and apply the initial control input at $t=0$; the observer loop starts at $t=T_\text{s}$.' In Algorithm~\ref{alg:closed-loop}, store the initial target as $\bar{z}(0)$.}
+% \begin{algorithm}[H]
+%   \caption{Closed-loop control with nonlinear output mapping and linearization at the previous target}
+%   \label{alg:closed-loop}
+%   \begin{algorithmic}[1]
+%     \REQUIRE Koopman lifting function $g(\cdot)$, initial measurement $y(0)$
+%     \STATE \textbf{Initialization:} $\hat{z}(0) \leftarrow g(y(0))$, $\hat{d}(0) \leftarrow 0$; solve~\eqref{eq:cs:target} with $\ui{z}{LP} = \hat{z}(0)$ and $\hat{d}(0)$ to obtain $\bar{z}(-T_\text{s})$
+%     \LOOP
+%       \STATE \textbf{Measurement:} Obtain $y(t)$ from the plant
+%       \STATE \textbf{Linearization:} Set $\ui{z}{LP} \leftarrow \bar{z}(t-T_\text{s})$ and compute $H(\ui{z}{LP})$ and $h(\ui{z}{LP})$
+%       \STATE \textbf{Observer:} Run the time-varying Kalman filter with $y(t)$, $u(t-T_\text{s})$ and $H(\ui{z}{LP})$ to obtain the estimates $\hat{z}(t)$ and $\hat{d}(t)$
+%       \STATE \textbf{Target estimation:} Solve~\eqref{eq:cs:target} with $\hat{d}(t)$ to obtain $\bar{z}(t)$, $\bar{u}(t)$, $\bar{y}(t)$
+%       \STATE \textbf{MPC:} Solve~\eqref{eq:cs:mpc} with $\hat{z}(t)$, $\hat{d}(t)$, $\bar{z}(t)$ to obtain the optimal first input $u_0^*$
+%       \STATE \textbf{Apply input:} Apply $u(t) = u_0^*$ to the plant
+%     \ENDLOOP
+%   \end{algorithmic}
+% \end{algorithm}
+% \MHcom{For both algorithms, add: ``Compute and apply the initial control input at $t=0$; the observer loop starts at $t=T_\text{s}$.' In Algorithm~\ref{alg:closed-loop}, store the initial target as $\bar{z}(0)$.}
 
 \begin{algorithm}[H]
-  \caption*{\textbf{Algorithm~\ref{alg:closed-loop} (revised)} Closed-loop control with linearization at the previous target}
+  \caption{Closed-loop control with linearization at the previous target}
+  \label{alg:closed-loop}
   \begin{algorithmic}[1]
     \REQUIRE Koopman lifting function $g(\cdot)$, initial measurement $y(0)$, input $u(-T_\text{s})$ applied before startup
     \STATE \textbf{Initialization:} Set $\hat{z}(0) \leftarrow g(y(0))$, $\hat{d}(0) \leftarrow 0$, and $\ui{z}{LP} \leftarrow \hat{z}(0)$
@@ -543,27 +544,28 @@ The closed-loop structure follows the one shown in Fig.~\ref{fig:close_loop}, wi
 
 In Algorithm~\ref{alg:closed-loop}, the encoder $g$ provides the initial lifted-state estimate from the first measurement, and the disturbance estimate is initialized at zero. Because the linearization point is the target of the previous sampling instant, the output mapping is linearized before the observer is run, and the same Jacobian is then used by the observer, by the target optimizer, and by the MPC problem. Algorithm~\ref{alg:closed-loop-state} summarizes the loop for the linearization at the current state estimate.
 
+% \begin{algorithm}[H]
+%   \caption{Closed-loop control with nonlinear output mapping and linearization at the current state estimate}
+%   \label{alg:closed-loop-state}
+%   \begin{algorithmic}[1]
+%     \REQUIRE Koopman lifting function $g(\cdot)$, initial measurement $y(0)$
+%     \STATE \textbf{Initialization:} $\hat{z}(0) \leftarrow g(y(0))$, $\hat{d}(0) \leftarrow 0$
+%     \LOOP
+%       \STATE \textbf{Measurement:} Obtain $y(t)$ from the plant
+%       \STATE \textbf{Observer:} Run the time-varying Kalman filter with $y(t)$, $u(t-T_\text{s})$ and $H(\hat{z}(t-T_\text{s}))$ to obtain the estimates $\hat{z}(t)$ and $\hat{d}(t)$
+%       \STATE \textbf{Linearization:} Set $\ui{z}{LP} \leftarrow \hat{z}(t)$ and compute $H(\ui{z}{LP})$ and $h(\ui{z}{LP})$
+%       \STATE \textbf{Target estimation:} Solve~\eqref{eq:cs:target} with $\hat{d}(t)$ to obtain $\bar{z}(t)$, $\bar{u}(t)$, $\bar{y}(t)$
+%       \STATE \textbf{MPC:} Solve~\eqref{eq:cs:mpc} with $\hat{z}(t)$, $\hat{d}(t)$, $\bar{z}(t)$ to obtain the optimal first input $u_0^*$
+%       \STATE \textbf{Apply input:} Apply $u(t) = u_0^*$ to the plant
+%     \ENDLOOP
+%   \end{algorithmic}
+% \end{algorithm}
+% \MHcom{In both observer steps, specify that the Jacobian and offset are evaluated at the same point: the previous target in Algorithm~\ref{alg:closed-loop}, and the previous state estimate in Algorithm~\ref{alg:closed-loop-state}.}
+
+
 \begin{algorithm}[H]
-  \caption{Closed-loop control with nonlinear output mapping and linearization at the current state estimate}
+  \caption{Closed-loop control with linearization at the current state estimate}
   \label{alg:closed-loop-state}
-  \begin{algorithmic}[1]
-    \REQUIRE Koopman lifting function $g(\cdot)$, initial measurement $y(0)$
-    \STATE \textbf{Initialization:} $\hat{z}(0) \leftarrow g(y(0))$, $\hat{d}(0) \leftarrow 0$
-    \LOOP
-      \STATE \textbf{Measurement:} Obtain $y(t)$ from the plant
-      \STATE \textbf{Observer:} Run the time-varying Kalman filter with $y(t)$, $u(t-T_\text{s})$ and $H(\hat{z}(t-T_\text{s}))$ to obtain the estimates $\hat{z}(t)$ and $\hat{d}(t)$
-      \STATE \textbf{Linearization:} Set $\ui{z}{LP} \leftarrow \hat{z}(t)$ and compute $H(\ui{z}{LP})$ and $h(\ui{z}{LP})$
-      \STATE \textbf{Target estimation:} Solve~\eqref{eq:cs:target} with $\hat{d}(t)$ to obtain $\bar{z}(t)$, $\bar{u}(t)$, $\bar{y}(t)$
-      \STATE \textbf{MPC:} Solve~\eqref{eq:cs:mpc} with $\hat{z}(t)$, $\hat{d}(t)$, $\bar{z}(t)$ to obtain the optimal first input $u_0^*$
-      \STATE \textbf{Apply input:} Apply $u(t) = u_0^*$ to the plant
-    \ENDLOOP
-  \end{algorithmic}
-\end{algorithm}
-\MHcom{In both observer steps, specify that the Jacobian and offset are evaluated at the same point: the previous target in Algorithm~\ref{alg:closed-loop}, and the previous state estimate in Algorithm~\ref{alg:closed-loop-state}.}
-
-
-\begin{algorithm}[H]
-  \caption*{\textbf{Algorithm~\ref{alg:closed-loop-state} (revised)} Closed-loop control with linearization at the current state estimate}
   \begin{algorithmic}[1]
     \REQUIRE Koopman lifting function $g(\cdot)$, initial measurement $y(0)$, input $u(-T_\text{s})$ applied before startup
     \STATE \textbf{Initialization:} Set $\hat{z}(0) \leftarrow g(y(0))$, $\hat{d}(0) \leftarrow 0$, and $\ui{z}{LP} \leftarrow \hat{z}(0)$
@@ -786,7 +788,8 @@ The Koopman model with the nonlinear decoder is significantly more accurate than
 
 In this section, we describe the closed-loop scenario on which the models of Sec.~\ref{sec:ident} are compared, together with {\renewcommand{\gensource}{claude-opus-5.5}\textgenerated{\genopen{} the tuning and the observers of the compared controllers\genclose}}. The scenario, the weights, the constraints, and the disturbance sequence are identical in all runs reported in Sec.~\ref{sec:Results}, so that the differences between the controllers are attributable to the prediction model and to the way the output mapping enters the control problem, and not to the way the loop was set up.
 
-All four measured outputs $T_1$, $T_2$, $T_3$, and $x_{\text{B}3}$ are controlled using the four manipulated variables listed in Table~\ref{tab:cstr-sep-inputs}. The sampling period is the one used for identification, $\Ts = 1\,\text{s}$, and the prediction horizon is $N = 60$ samples. The input constraints~\eqref{eq:cs:mpc:u} are the identification box of Table~\ref{tab:cstr-sep-inputs}. The output constraints~\eqref{eq:cs:mpc:ycon} are an operating window rather than equipment limits, namely $310\,\text{K} \leq T_i \leq 380\,\text{K}$ for the three vessel temperatures and $0.35 \leq x_{\text{B}3} \leq 0.85$ for the bottoms quality\todo{actually neccessary? not hitting, also make table not in text?}. All signals, weights, and bounds are expressed in the standardized coordinates of Sec.~\ref{sec:ident}, so that the three temperatures and the mass fraction contribute to the objective function on a comparable scale.
+All four measured outputs $T_1$, $T_2$, $T_3$, and $x_{\text{B}3}$ are controlled using the four manipulated variables listed in Table~\ref{tab:cstr-sep-inputs}. The sampling period is the one used for identification, $\Ts = 1\,\text{s}$, and the prediction horizon is $N = 60$ samples. The input constraints~\eqref{eq:cs:mpc:u} are the identification box of Table~\ref{tab:cstr-sep-inputs}. The output constraints~\eqref{eq:cs:mpc:ycon} are an operating window rather than equipment limits, namely $310\,\text{K} \leq T_i \leq 380\,\text{K}$ for the three vessel temperatures and $0.35 \leq x_{\text{B}3} \leq 0.85$ for the bottoms quality. %\todo{actually neccessary? not hitting, also make table not in text?}. 
+All signals, weights, and bounds are expressed in the standardized coordinates of Sec.~\ref{sec:ident}, so that the three temperatures and the mass fraction contribute to the objective function on a comparable scale.
 
 \subsection{Simulation scenario and disturbances}
 
