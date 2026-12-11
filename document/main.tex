@@ -523,6 +523,24 @@ The closed-loop structure follows the one shown in Fig.~\ref{fig:close_loop}, wi
 \end{algorithm}
 \MHcom{For both algorithms, add: ``Compute and apply the initial control input at $t=0$; the observer loop starts at $t=T_\text{s}$.' In Algorithm~\ref{alg:closed-loop}, store the initial target as $\bar{z}(0)$.}
 
+\begin{algorithm}[H]
+  \caption*{\textbf{Algorithm~\ref{alg:closed-loop} (revised)} Closed-loop control with linearization at the previous target}
+  \begin{algorithmic}[1]
+    \REQUIRE Koopman lifting function $g(\cdot)$, initial measurement $y(0)$, input $u(-T_\text{s})$ applied before startup
+    \STATE \textbf{Initialization:} Set $\hat{z}(0) \leftarrow g(y(0))$, $\hat{d}(0) \leftarrow 0$, and $\ui{z}{LP} \leftarrow \hat{z}(0)$
+    \STATE Solve~\eqref{eq:cs:target} at $t=0$ and store $\bar{z}(0)$ and $\bar{u}(0)$
+    \STATE Solve~\eqref{eq:cs:mpc} at $t=0$ using the same linearization and $u_{-1}=u(-T_\text{s})$, then apply $u(0)=u_0^*$
+    \FOR{$t \in \{\Ts, 2\Ts, \ldots, (\ui{n}{sim}-1)\Ts\}$}
+      \STATE \textbf{Measurement:} Obtain $y(t)$ from the plant
+      \STATE \textbf{Linearization:} Set $\ui{z}{LP} \leftarrow \bar{z}(t-T_\text{s})$ and compute $H(\ui{z}{LP})$ and $c(t)=h(\ui{z}{LP})-H(\ui{z}{LP})\ui{z}{LP}$
+      \STATE \textbf{Observer:} Run the time-varying Kalman filter with $y(t)$, $u(t-T_\text{s})$, and the measurement model~\eqref{eq:tvkf:meas} using $H(\ui{z}{LP})$ and $c(t)$ to obtain $\hat{z}(t)$ and $\hat{d}(t)$
+      \STATE \textbf{Target optimization:} Solve~\eqref{eq:cs:target} with $\hat{d}(t)$ and the same linearization to obtain $\bar{z}(t)$, $\bar{u}(t)$, and $\bar{y}(t)$
+      \STATE \textbf{MPC:} Solve~\eqref{eq:cs:mpc} with the current estimates and targets, the same linearization, and $u_{-1}=u(t-T_\text{s})$ to obtain $u_0^*$
+      \STATE \textbf{Apply input:} Apply $u(t)=u_0^*$ to the plant
+    \ENDFOR
+  \end{algorithmic}
+\end{algorithm}
+
 In Algorithm~\ref{alg:closed-loop}, the encoder $g$ provides the initial lifted-state estimate from the first measurement, and the disturbance estimate is initialized at zero. Because the linearization point is the target of the previous sampling instant, the output mapping is linearized before the observer is run, and the same Jacobian is then used by the observer, by the target optimizer, and by the MPC problem. Algorithm~\ref{alg:closed-loop-state} summarizes the loop for the linearization at the current state estimate.
 
 \begin{algorithm}[H]
@@ -543,6 +561,25 @@ In Algorithm~\ref{alg:closed-loop}, the encoder $g$ provides the initial lifted-
 \end{algorithm}
 \MHcom{In both observer steps, specify that the Jacobian and offset are evaluated at the same point: the previous target in Algorithm~\ref{alg:closed-loop}, and the previous state estimate in Algorithm~\ref{alg:closed-loop-state}.}
 
+
+\begin{algorithm}[H]
+  \caption*{\textbf{Algorithm~\ref{alg:closed-loop-state} (revised)} Closed-loop control with linearization at the current state estimate}
+  \begin{algorithmic}[1]
+    \REQUIRE Koopman lifting function $g(\cdot)$, initial measurement $y(0)$, input $u(-T_\text{s})$ applied before startup
+    \STATE \textbf{Initialization:} Set $\hat{z}(0) \leftarrow g(y(0))$, $\hat{d}(0) \leftarrow 0$, and $\ui{z}{LP} \leftarrow \hat{z}(0)$
+    \STATE Solve~\eqref{eq:cs:target} at $t=0$ to obtain $\bar{z}(0)$ and $\bar{u}(0)$
+    \STATE Solve~\eqref{eq:cs:mpc} at $t=0$ using the same linearization and $u_{-1}=u(-T_\text{s})$, then apply $u(0)=u_0^*$
+    \FOR{$t \in \{\Ts, 2\Ts, \ldots, (\ui{n}{sim}-1)\Ts\}$}
+      \STATE \textbf{Measurement:} Obtain $y(t)$ from the plant
+      \STATE \textbf{Observer linearization:} Set $\ui{z}{LP} \leftarrow \hat{z}(t-\Ts)$ and compute $H(\ui{z}{LP})$ and $c(t)=h(\ui{z}{LP})-H(\ui{z}{LP})\ui{z}{LP}$
+      \STATE \textbf{Observer:} Run the time-varying Kalman filter with $y(t)$, $u(t-\Ts)$, and the measurement model~\eqref{eq:tvkf:meas} using $H(\ui{z}{LP})$ and $c(t)$ to obtain $\hat{z}(t)$ and $\hat{d}(t)$
+      \STATE \textbf{Optimization linearization:} Set $\ui{z}{LP} \leftarrow \hat{z}(t)$ and recompute the Jacobian and affine offset for both optimization problems
+      \STATE \textbf{Target optimization:} Solve~\eqref{eq:cs:target} with $\hat{d}(t)$ to obtain $\bar{z}(t)$, $\bar{u}(t)$, and $\bar{y}(t)$
+      \STATE \textbf{MPC:} Solve~\eqref{eq:cs:mpc} with the current estimates and targets, the same linearization, and $u_{-1}=u(t-\Ts)$ to obtain $u_0^*$
+      \STATE \textbf{Apply input:} Apply $u(t)=u_0^*$ to the plant
+    \ENDFOR
+  \end{algorithmic}
+\end{algorithm}
 
 The two algorithms differ in the linearization point and, as a consequence, in the position of the linearization step within the sampling period. In Algorithm~\ref{alg:closed-loop}, a single Jacobian is evaluated at the target of the previous sampling instant and is shared by the observer, by the target optimizer, and by the MPC problem. In Algorithm~\ref{alg:closed-loop-state}, the target optimizer and the MPC problem use the Jacobian at the current state estimate, which becomes available only after the measurement update. The observer itself cannot use this Jacobian, since it is the quantity that the update produces, and its measurement equation is therefore linearized at the estimate of the previous sampling instant.
 
